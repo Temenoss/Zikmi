@@ -1,0 +1,18 @@
+{
+  "name": "Zikmi — Chante, mime et fais du bruit !",
+  "short_name": "Zikmi",
+  "description": "Jeu de soirée entre amis et famille : Mime-Barjo, Blabla-Zik et Mot-Zik.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0E17",
+  "theme_color": "#0B0E17",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%230B0E17'/><circle cx='256' cy='256' r='190' fill='%23FF3366'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='210' fill='white'>Z</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
