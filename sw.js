@@ -1,10 +1,10 @@
-const CACHE_NAME = 'zikmi-v1';
+const CACHE_NAME = 'zikmi-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon.png'
 ];
-
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
