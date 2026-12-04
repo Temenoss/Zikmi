@@ -442,10 +442,11 @@
         }
 
         .sas-spotlight strong {
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             font-weight: 900;
             color: #FFFFFF;
             word-break: break-word;
+            line-height: 1.25;
         }
 
         .sas-hint {
@@ -485,7 +486,7 @@
             font-weight: 800;
             font-size: 0.92rem;
             color: var(--gold);
-            max-width: 135px;
+            max-width: 140px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -567,17 +568,18 @@
         }
 
         .stage-tag.pink { color: #FF6B93; }
+        .stage-tag.gold { color: var(--gold); }
 
         .stage-body {
-            padding: 26px 20px;
+            padding: 24px 18px;
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .stage-main-text {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 900;
             line-height: 1.25;
             color: #0F172A;
@@ -601,9 +603,50 @@
         }
 
         .stage-constraint strong {
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             font-weight: 800;
             color: #1E293B;
+        }
+
+        /* Rôles Duo */
+        .duo-roles-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .duo-role-pill {
+            background: #F1F5F9;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 15px;
+            padding: 12px 14px;
+        }
+
+        .duo-role-pill.role-b {
+            background: #FFF1F2;
+            border-color: #FECDD3;
+        }
+
+        .duo-role-pill small {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #0284C7;
+            margin-bottom: 3px;
+        }
+
+        .duo-role-pill.role-b small {
+            color: #E11D48;
+        }
+
+        .duo-role-pill strong {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #0F172A;
+            line-height: 1.25;
         }
 
         /* Boutons d'action en jeu */
@@ -835,13 +878,23 @@
                     </div>
                 </div>
 
+                <div class="game-tile checked" id="tile-duo">
+                    <div class="tile-check">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="tile-info">
+                        <strong>Mime-Duo</strong>
+                        <small>Scène drôle à deux joueurs (ex : l'arbre + le chien, la brouette...)</small>
+                    </div>
+                </div>
+
                 <div class="game-tile checked" id="tile-blabla">
                     <div class="tile-check">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </div>
                     <div class="tile-info">
                         <strong>Blabla-Zik</strong>
-                        <small>Fais deviner un classique avec un son imposé (zizizi, cot-cot...)</small>
+                        <small>Fais deviner un tube avec un son simple (coin-coin, bip-bip...)</small>
                     </div>
                 </div>
 
@@ -869,7 +922,7 @@
             <div class="sas-game-name" id="sas-game-title">Mime-Barjo</div>
 
             <div class="sas-spotlight">
-                <span>Passez le téléphone à</span>
+                <span id="sas-pass-label">Passez le téléphone à</span>
                 <strong id="sas-player-name">Les Bras Cassés</strong>
             </div>
 
@@ -903,7 +956,7 @@
             <div class="hud-points" id="hud-points">+0 pt</div>
         </div>
 
-        <!-- ZONE MIME-BARJO & BLABLA-ZIK -->
+        <!-- ZONE MIME-BARJO, MIME-DUO & BLABLA-ZIK -->
         <div id="zone-solo" style="display:flex; flex-direction:column; gap:14px;">
             <div class="stage-card" id="stage-card">
                 <div class="stage-header">
@@ -911,10 +964,30 @@
                     <span style="font-size:0.75rem; color:#94A3B8; font-weight:700;" id="stage-round-badge">Tour 1</span>
                 </div>
                 <div class="stage-body">
-                    <div class="stage-main-text" id="stage-main-text">Chargement...</div>
-                    <div class="stage-constraint">
-                        <small id="stage-sub-label">Consigne</small>
-                        <strong id="stage-sub-value">Paroles interdites • Bruitages autorisés</strong>
+                    <!-- Affichage Classique (Mime-Barjo / Blabla-Zik) -->
+                    <div id="stage-standard-view" style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="stage-main-text" id="stage-main-text">Chargement...</div>
+                        <div class="stage-constraint">
+                            <small id="stage-sub-label">Consigne</small>
+                            <strong id="stage-sub-value">Paroles interdites • Bruitages autorisés</strong>
+                        </div>
+                    </div>
+
+                    <!-- Affichage Duo (Mime-Duo) -->
+                    <div id="stage-duo-view" style="display:none; flex-direction:column; gap:12px;">
+                        <div class="duo-roles-box">
+                            <div class="duo-role-pill">
+                                <small id="duo-label-a">Joueur 1 fait :</small>
+                                <strong id="duo-role-a">L'arbre</strong>
+                            </div>
+                            <div class="duo-role-pill role-b">
+                                <small id="duo-label-b">Joueur 2 fait :</small>
+                                <strong id="duo-role-b">Le chien qui lève la patte pour faire pipi dessus</strong>
+                            </div>
+                        </div>
+                        <div style="font-size:0.78rem; color:#64748B; font-weight:700;">
+                            Paroles interdites • Bruitages autorisés
+                        </div>
                     </div>
                 </div>
             </div>
@@ -976,7 +1049,7 @@
             <div id="battle-winner-buttons"></div>
         </div>
 
-        <!-- Podium Final (affiché uniquement à la fin du dernier tour) -->
+        <!-- Podium Final -->
         <div class="glass-panel" id="podium-panel" style="display:none;">
             <div class="section-label">Podium de la soirée</div>
             <div class="podium-grid" id="podium-grid"></div>
@@ -1000,27 +1073,27 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    // --- BASES DE DONNÉES DOUBLÉES ---
-
-    // 40 Personnages
+    // --- 80 PERSONNAGES SIMPLES (MIME-BARJO) ---
     var MIME_CHARACTERS = [
-        "Un sumotori", "Une mamie de 90 ans", "Dark Vador", "Un pingouin", "Un cowboy",
-        "Un bébé géant", "Un zombie", "Un danseur étoile", "Un pirate avec une jambe de bois",
-        "Un robot rouillé", "Un serveur très maladroit", "Un bodybuilder", "Un ninja",
-        "Un flamant rose", "Un chirurgien stressé", "Une poule", "Un vampire",
-        "Un astronaute sur la Lune", "Un chat qui a peur de l'eau", "Un conducteur en colère",
-        "Un T-Rex avec des tout petits bras", "Un magicien très maladroit", "Un pêcheur qui attrape un requin",
-        "Un joueur de foot qui simule une blessure", "Un chef cuisinier étoilé hystérique",
-        "Un touriste perdu avec une énorme carte", "Un super-héros qui a le vertige",
-        "Un coiffeur qui rate complètement sa coupe", "Un agent secret en mission infiltration",
-        "Un kangourou boxeur", "Un mannequin sur un défilé de mode", "Un bûcheron canadien",
-        "Un rockeur en plein solo de guitare", "Un plongeur sous-marin sans oxygène",
-        "Un maître zen qui perd son calme", "Un somnambule", "Un serveur sur des patins à roulettes",
-        "Un photographe de mariage débordé", "Un chevalier en armure très lourde",
-        "Un singe qui découvre un smartphone"
+        "Un sumo", "Une mamie", "Dark Vador", "Un pingouin", "Un cowboy",
+        "Un bébé", "Un zombie", "Un danseur étoile", "Un pirate", "Un robot",
+        "Un serveur", "Un bodybuilder", "Un ninja", "Un flamant rose", "Un chirurgien",
+        "Une poule", "Un vampire", "Un astronaute", "Un chat", "Un chauffeur de taxi",
+        "Un T-Rex", "Un magicien", "Une star de rock", "Un joueur de foot", "Un kangourou",
+        "Un papy", "Un super-héros", "Un singe", "Un agent secret", "Une princesse",
+        "Un chef cuisinier", "Un somnambule", "Un haltérophile", "Un fantôme", "Un maître-nageur",
+        "Un influenceur", "Un chevalier", "Un clown", "Un arbitre", "Un chien",
+        "Un pompier", "Un policier", "Un plongeur", "Un pêcheur", "Un photographe",
+        "Un DJ", "Un pilote de Formule 1", "Un serveur sur patins", "Un jardinier", "Un dentiste",
+        "Un vétérinaire", "Un bûcheron", "Un skieur", "Un golfeur", "Un boxeur",
+        "Un catcheur", "Un juge", "Un facteur", "Un déménageur", "Un peintre",
+        "Un espion", "Un roi", "Une reine", "Un génie de la lampe", "Un loup-garou",
+        "Une momie", "Un extraterrestre", "Un dinosaure", "Un crocodile", "Un éléphant",
+        "Un serpent", "Un crabe", "Un caméléon", "Un manchot", "Un touriste",
+        "Un campeur", "Un serveur snob", "Un coiffeur", "Un masseur", "Un mannequin"
     ];
 
-    // 38 Situations loufoques
+    // --- 76 SITUATIONS LOUFOQUES (MIME-BARJO) ---
     var MIME_ACTIONS = [
         "qui essaie d'enfiler un jean trop serré",
         "qui passe l'aspirateur en cachette",
@@ -1059,10 +1132,92 @@ document.addEventListener("DOMContentLoaded", function() {
         "qui essaie de rentrer dans un métro bondé",
         "qui joue à cache-cache mais est beaucoup trop gros",
         "qui essaie d'attraper une savonnette glissante sous la douche",
-        "qui se fait électrocuter en réparant un grille-pain"
+        "qui se fait électrocuter en réparant un grille-pain",
+        "qui marche sur des charbons ardents",
+        "qui essaie de manger des spaghettis sans les mains",
+        "qui tente de retenir un fou rire à l'église",
+        "qui essaie de décrocher un tableau très lourd",
+        "qui fait du trampoline pour la première fois",
+        "qui essaie d'ouvrir une noix de coco à mains nues",
+        "qui se bat contre un moustique dans le noir",
+        "qui essaie de marcher avec des palmes dans un escalier",
+        "qui goûte un plat brûlant mais fait semblant que tout va bien",
+        "qui essaie de mettre des lentilles de contact",
+        "qui fait du patin à glace sans savoir patiner",
+        "qui essaie d'attraper un train qui démarre",
+        "qui porte un plateau rempli de verres en cristal",
+        "qui essaie de gonfler un ballon qui finit par éclater",
+        "qui fait un bras de fer contre un adversaire invincible",
+        "qui essaie de traverser un champ de mines",
+        "qui se fait masser par un masseur beaucoup trop brutal",
+        "qui essaie d'attraper un poisson glissant à mains nues",
+        "qui fait de la corde à sauter imaginaire",
+        "qui essaie de retirer un chewing-gum collé sous sa chaussure",
+        "qui joue au bowling avec une boule beaucoup trop lourde",
+        "qui essaie de dormir avec un moustique à l'oreille",
+        "qui fait du rodéo sur un aspirateur robot",
+        "qui essaie de lire un panneau minuscule sans lunettes",
+        "qui se coince la tête dans un pull trop petit",
+        "qui essaie de jongler avec des oeufs crus",
+        "qui fait du hula-hoop en accéléré",
+        "qui essaie d'éteindre un début d'incendie avec un verre d'eau",
+        "qui marche contre un vent de tempête",
+        "qui essaie de faire un château de cartes pendant un tremblement de terre",
+        "qui se fait piquer les fesses par une guêpe",
+        "qui essaie de porter une valise beaucoup trop lourde",
+        "qui fait du rodéo sur un cheval fougueux",
+        "qui essaie de déboucher une bouteille de champagne récalcitrante",
+        "qui fait semblant de jouer du piano comme un virtuose",
+        "qui essaie de sortir d'un sac de couchage coincé",
+        "qui fait du limbo sous une barre très basse",
+        "qui essaie de marcher sur une poutre en équilibre"
     ];
 
-    // 50 Musiques cultes
+    // --- 40 SCÈNES COMPLÉMENTAIRES (MIME-DUO) ---
+    var MIME_DUO_SCENES = [
+        { a: "L'arbre", b: "Le chien qui lève la patte pour faire pipi dessus" },
+        { a: "La brouette (sur les mains)", b: "Celui qui pousse la brouette" },
+        { a: "Le dentiste", b: "Le patient terrorisé sur le fauteuil" },
+        { a: "Le taureau en colère", b: "Le torero avec sa cape rouge" },
+        { a: "Le coiffeur", b: "Le client qui découvre sa coupe complètement ratée" },
+        { a: "Le cheval au galop", b: "Le jockey qui fait la course" },
+        { a: "Le vampire", b: "La victime qui se fait mordre le cou" },
+        { a: "Le photographe", b: "La star qui prend des poses ridicules" },
+        { a: "La statue immobile", b: "Le pigeon qui lui fait dessus" },
+        { a: "Le serveur maladroit", b: "Le client qui reçoit la soupe sur les genoux" },
+        { a: "Le masseur brutal", b: "Le client qui souffre en silence" },
+        { a: "Le médecin avec son marteau", b: "Le patient qui a le réflexe du genou (coup de pied)" },
+        { a: "Le pêcheur", b: "Le gros poisson qui se débat au bout de la ligne" },
+        { a: "Le tatoueur", b: "Le client douillet qui hurle en silence" },
+        { a: "Le dompteur de cirque", b: "Le lion qui refuse d'obéir" },
+        { a: "L'auto-stoppeur", b: "Le conducteur qui fait semblant de ne pas le voir" },
+        { a: "Le laveur de vitres", b: "La personne derrière la vitre qui fait des grimaces" },
+        { a: "Le charmeur de serpents", b: "Le cobra qui sort du panier" },
+        { a: "Le barbier", b: "Le client rasé de trop près" },
+        { a: "Le DJ en boîte", b: "Le danseur complètement déchaîné" },
+        { a: "Le ventriloque", b: "La marionnette qui l'insulte" },
+        { a: "Le kiné", b: "Le patient tout bloqué du dos" },
+        { a: "Le policier", b: "Le conducteur ivre qui essaie de marcher droit" },
+        { a: "La vache", b: "Le fermier qui essaie de la traire" },
+        { a: "Le sumo", b: "Le tout petit adversaire qui essaie de le pousser" },
+        { a: "Le magicien", b: "L'assistante coupée en deux dans la boîte" },
+        { a: "Le chauffeur de taxi", b: "Le passager qui a le mal des transports" },
+        { a: "La fleur", b: "L'abeille qui vient butiner" },
+        { a: "Le videur de boîte", b: "Le fêtard recalé qui supplie pour entrer" },
+        { a: "Le bébé géant", b: "Le parent qui change une couche très odorante" },
+        { a: "Le chef d'orchestre", b: "Le musicien qui joue complètement faux" },
+        { a: "Le contrôleur de train", b: "Le voyageur sans billet qui fait semblant de dormir" },
+        { a: "Le chien", b: "La puce géante qui le gratte partout" },
+        { a: "Le boxeur", b: "L'arbitre qui se prend un coup par erreur" },
+        { a: "Le roi sur son trône", b: "Le bouffon qui essaie de le faire rire" },
+        { a: "La maman", b: "Le bébé qui refuse de manger sa purée" },
+        { a: "Le voleur", b: "Le chien de garde féroce" },
+        { a: "Le guide touristique", b: "Le touriste qui prend tout en photo" },
+        { a: "Le maître-nageur", b: "Le baigneur qui fait semblant de se noyer" },
+        { a: "La moto", b: "Le motard qui penche dans les virages" }
+    ];
+
+    // --- 100 CHANSONS CULTES (BLABLA-ZIK) ---
     var BLABLA_SONGS = [
         "Libérée, Délivrée (La Reine des Neiges)",
         "Allumer le feu (Johnny Hallyday)",
@@ -1113,10 +1268,60 @@ document.addEventListener("DOMContentLoaded", function() {
         "Trois petits chats (Comptine)",
         "Pirates des Caraïbes (Thème principal)",
         "Harry Potter (Thème principal)",
-        "La Panthère Rose (Thème)"
+        "La Panthère Rose (Thème)",
+        "Freed from Desire (Gala)",
+        "Waka Waka (Shakira)",
+        "Confessions Nocturnes (Diam's & Vitaa)",
+        "La Boulette (Diam's)",
+        "Femme Like U (K.Maro)",
+        "Tombé pour elle (Pascal Obispo)",
+        "Lucie (Pascal Obispo)",
+        "Je t'aime (Lara Fabian)",
+        "Désenchantée (Mylène Farmer)",
+        "Sans contrefaçon (Mylène Farmer)",
+        "Partenaire Particulier (Partenaire Particulier)",
+        "Nuit de folie (Début de Soirée)",
+        "Jusqu'au bout de la nuit (Émile et Images)",
+        "Voyage, voyage (Desireless)",
+        "Besoin de rien, envie de toi (Peter et Sloane)",
+        "Marcia Baïla (Les Rita Mitsouko)",
+        "Mistral Gagnant (Renaud)",
+        "Dès que le vent soufflera (Renaud)",
+        "La Bohème (Charles Aznavour)",
+        "Emmenez-moi (Charles Aznavour)",
+        "For me formidable (Charles Aznavour)",
+        "Le Sud (Nino Ferrer)",
+        "Ça plane pour moi (Plastic Bertrand)",
+        "Thriller (Michael Jackson)",
+        "Billie Jean (Michael Jackson)",
+        "Beat It (Michael Jackson)",
+        "Stayin' Alive (Bee Gees)",
+        "Dancing Queen (ABBA)",
+        "Gimme! Gimme! Gimme! (ABBA)",
+        "Mamma Mia (ABBA)",
+        "YMCA (Village People)",
+        "Highway to Hell (AC/DC)",
+        "Thunderstruck (AC/DC)",
+        "Smells Like Teen Spirit (Nirvana)",
+        "Wonderwall (Oasis)",
+        "Barbie Girl (Aqua)",
+        "Blue (Da Ba Dee) (Eiffel 65)",
+        "Dragostea Din Tei (O-Zone)",
+        "Gangnam Style (Psy)",
+        "Despacito (Luis Fonsi)",
+        "Shape of You (Ed Sheeran)",
+        "Uptown Funk (Mark Ronson & Bruno Mars)",
+        "Happy (Pharrell Williams)",
+        "Get Lucky (Daft Punk)",
+        "One More Time (Daft Punk)",
+        "Around the World (Daft Punk)",
+        "Dernière Danse (Indila)",
+        "Alors on danse (Stromae)",
+        "Formidable (Stromae)",
+        "Tout oublier (Angèle & Roméo Elvis)"
     ];
 
-    // 24 Sons imposés
+    // --- 24 SONS IMPOSÉS SIMPLES (BLABLA-ZIK) ---
     var BLABLA_SOUNDS = [
         "En faisant « Zzzzzz » (comme une abeille)",
         "En faisant « Cot-cot-cot » (comme une poule)",
@@ -1129,22 +1334,22 @@ document.addEventListener("DOMContentLoaded", function() {
         "En faisant « Pouet-pouet » (klaxon)",
         "En miaulant « Miaou-miaou »",
         "En grognant « Gruik-gruik »",
-        "En faisant « Bip-bop-boup » (robot)",
+        "En faisant « Bip-bip »",
         "En gloussant « Glou-glou-glou » (dindon)",
         "En faisant « Coin-coin-coin » (canard)",
-        "En hennissant « Hiiii-hahaha » (cheval)",
+        "En faisant « Ding-dong » (cloche)",
         "En bêlant « Bêêê-bêêê » (mouton)",
         "En hululant « Hou-hou » (hibou)",
         "En faisant « Atchoum-atchoum » (éternuements)",
         "En ronflant « Rrrrr-pschhh »",
         "En faisant des bisous « Smouack-smouack »",
-        "En beatbox « Poum-tchak-poum-poum-tchak »",
-        "En parlant extraterrestre « Zorglub-blub »",
-        "En claquant des dents « Brrrr-clac-clac »",
+        "En faisant « Poum-poum » (tambour)",
+        "En faisant « La-la-la »",
+        "En faisant « Tchou-tchou » (train)",
         "En imitant une trompette « Pouêt-pouêt »"
     ];
 
-    // 100 Mots-clés Mot-Zik
+    // --- 100 MOTS-CLÉS (MOT-ZIK) ---
     var BATTLE_WORDS = [
         "AMOUR", "SOLEIL", "NUIT", "FEU", "COEUR", "TEMPS", "VIE", "MER", "VENT", "LUNE",
         "FOU", "DANSE", "YEUX", "MAIN", "PARIS", "TERRE", "CIEL", "PLUIE", "FLEUR", "TRAIN",
@@ -1166,18 +1371,20 @@ document.addEventListener("DOMContentLoaded", function() {
         { id: "coin", label: "Rétro" },
         { id: "drum", label: "Tambour" },
         { id: "trombone", label: "Cartoon" },
-        { id: "alien", label: "Ovni" }
+        { id: "alien", label: "Ovni" },
+        { id: "jingle1", label: "MP3 Perso 1" },
+        { id: "jingle2", label: "MP3 Perso 2" }
     ];
 
-    // --- ÉTAT DU JEU ---
+    // --- ÉTAT DU JEU & ANTI-RÉPÉTITION ---
     var participantType = "team";
     var participants = [
         { name: "Les Bras Cassés", score: 0, jingle: "fanfare" },
         { name: "La Team Apéro", score: 0, jingle: "duck" }
     ];
 
-    var selectedGames = { mime: true, blabla: true, battle: true };
-    var totalRounds = 5; // 0 = infini
+    var selectedGames = { mime: true, duo: true, blabla: true, battle: true };
+    var totalRounds = 5;
     var roundNumber = 0;
     var currentGame = "mime";
     var lastGame = "";
@@ -1192,9 +1399,66 @@ document.addEventListener("DOMContentLoaded", function() {
     var battleRally = 0;
     var currentBattleWord = "";
 
-    // --- SYNTHÉTISEUR AUDIO (Web Audio API) ---
+    var usedMimeChars = [];
+    var usedMimeActions = [];
+    var usedDuoScenes = [];
+    var usedSongs = [];
+    var usedWords = [];
+
+    function drawUnique(arr, usedArr) {
+        if (usedArr.length >= arr.length) {
+            usedArr.length = 0;
+        }
+        var available = [];
+        for (var i = 0; i < arr.length; i++) {
+            if (usedArr.indexOf(i) === -1) available.push(i);
+        }
+        var pickedIdx = available[Math.floor(Math.random() * available.length)];
+        usedArr.push(pickedIdx);
+        return arr[pickedIdx];
+    }
+
+    function randomItem(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // --- LECTEUR AUDIO MP3 + SECOURS SYNTHÉTISEUR ---
     var audioCtx = null;
     var isMuted = false;
+
+    var MP3_FILES = {
+        valid: "valid.mp3",
+        skip: "skip.mp3",
+        gong: "gong.mp3",
+        podium: "podium.mp3",
+        jingle1: "jingle1.mp3",
+        jingle2: "jingle2.mp3",
+        jingle3: "jingle3.mp3",
+        jingle4: "jingle4.mp3"
+    };
+
+    var audioBank = {};
+    Object.keys(MP3_FILES).forEach(function(key) {
+        var a = new Audio(MP3_FILES[key]);
+        a.preload = "auto";
+        audioBank[key] = a;
+    });
+
+    function playMp3WithFallback(key, fallbackFn) {
+        if (isMuted) return;
+        var sound = audioBank[key];
+        if (sound) {
+            sound.currentTime = 0;
+            var playPromise = sound.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(function() {
+                    if (fallbackFn) fallbackFn();
+                });
+            }
+        } else if (fallbackFn) {
+            fallbackFn();
+        }
+    }
 
     function getAudioCtx() {
         if (!audioCtx) {
@@ -1225,33 +1489,41 @@ document.addEventListener("DOMContentLoaded", function() {
         } catch (e) {}
     }
 
-    // Gong de fin de temps
     function playGong() {
-        if (isMuted) return;
-        playOsc(110, "sine", 0, 1.5, 0.45, 95);
-        playOsc(220, "triangle", 0, 1.2, 0.25, 196);
-        playOsc(332, "sine", 0, 0.9, 0.15, 310);
+        playMp3WithFallback("gong", function() {
+            playOsc(110, "sine", 0, 1.5, 0.45, 95);
+            playOsc(220, "triangle", 0, 1.2, 0.25, 196);
+            playOsc(332, "sine", 0, 0.9, 0.15, 310);
+        });
     }
 
-    // Bip 3 dernières secondes
     function playCountdownBeep(sec) {
         var freq = (sec === 1) ? 1050 : 780;
         playOsc(freq, "sine", 0, 0.14, 0.25);
     }
 
-    // Effets actions
     function playActionSound(type) {
         if (type === "valid") {
-            playOsc(587.33, "sine", 0, 0.12, 0.22);
-            playOsc(880, "sine", 0.09, 0.22, 0.22);
+            playMp3WithFallback("valid", function() {
+                playOsc(587.33, "sine", 0, 0.12, 0.22);
+                playOsc(880, "sine", 0.09, 0.22, 0.22);
+            });
         } else if (type === "skip") {
-            playOsc(320, "triangle", 0, 0.16, 0.18, 210);
+            playMp3WithFallback("skip", function() {
+                playOsc(320, "triangle", 0, 0.16, 0.18, 210);
+            });
         }
     }
 
-    // Jingles personnalisés par équipe/joueur
     function playJingle(id) {
         if (isMuted) return;
+        if (audioBank[id]) {
+            playMp3WithFallback(id, function() {
+                playOsc(523.25, "triangle", 0, 0.15, 0.25);
+                playOsc(783.99, "triangle", 0.15, 0.25, 0.25);
+            });
+            return;
+        }
         if (id === "fanfare") {
             playOsc(523.25, "triangle", 0, 0.12, 0.25);
             playOsc(659.25, "triangle", 0.12, 0.12, 0.25);
@@ -1365,7 +1637,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function toggleGameTile(key) {
         selectedGames[key] = !selectedGames[key];
-        if (!selectedGames.mime && !selectedGames.blabla && !selectedGames.battle) {
+        if (!selectedGames.mime && !selectedGames.duo && !selectedGames.blabla && !selectedGames.battle) {
             selectedGames[key] = true;
             return;
         }
@@ -1377,14 +1649,16 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById(id).classList.add("active");
     }
 
-    function randomItem(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-    }
-
     // --- LOGIQUE DES TOURS ---
     function startParty() {
         getAudioCtx();
         participants.forEach(function(p) { p.score = 0; });
+        usedMimeChars = [];
+        usedMimeActions = [];
+        usedDuoScenes = [];
+        usedSongs = [];
+        usedWords = [];
+
         totalRounds = parseInt(document.getElementById("select-rounds").value, 10);
         roundNumber = 0;
         lastGame = "";
@@ -1421,14 +1695,29 @@ document.addEventListener("DOMContentLoaded", function() {
             : ("Tour " + roundNumber + " • Passage " + (currentTurnIndex + 1) + "/" + participants.length);
 
         document.getElementById("sas-round-info").textContent = roundText;
-        document.getElementById("sas-player-name").textContent = player.name;
 
-        if (currentGame === "mime") {
-            document.getElementById("sas-game-title").textContent = "Mime-Barjo";
+        if (currentGame === "duo") {
+            var partner = participants[(currentTurnIndex + 1) % participants.length];
+            document.getElementById("sas-game-title").textContent = "Mime-Duo";
+            if (participantType === "team") {
+                document.getElementById("sas-pass-label").textContent = "2 joueurs de l'équipe";
+                document.getElementById("sas-player-name").textContent = player.name;
+            } else {
+                document.getElementById("sas-pass-label").textContent = "Passez le téléphone au duo";
+                document.getElementById("sas-player-name").textContent = player.name + " & " + partner.name;
+            }
             document.getElementById("sas-rule-hint").textContent =
-                "Cache l'écran aux autres joueurs. Tu vas devoir mimer un personnage dans une situation absurde (paroles interdites, bruitages autorisés).";
+                "Regardez chacun votre rôle sur l'écran, puis mimez la scène ensemble sans parler (bruitages autorisés) !";
+        } else if (currentGame === "mime") {
+            document.getElementById("sas-game-title").textContent = "Mime-Barjo";
+            document.getElementById("sas-pass-label").textContent = "Passez le téléphone à";
+            document.getElementById("sas-player-name").textContent = player.name;
+            document.getElementById("sas-rule-hint").textContent =
+                "Cache l'écran aux autres joueurs. Mime le personnage et la situation affichés (paroles interdites, bruitages autorisés).";
         } else {
             document.getElementById("sas-game-title").textContent = "Blabla-Zik";
+            document.getElementById("sas-pass-label").textContent = "Passez le téléphone à";
+            document.getElementById("sas-player-name").textContent = player.name;
             document.getElementById("sas-rule-hint").textContent =
                 "Cache l'écran aux autres joueurs. Fais deviner la musique affichée en utilisant uniquement le son imposé.";
         }
@@ -1438,7 +1727,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function revealAndStartTurn() {
         turnScore = 0;
-        maxTime = (currentGame === "mime") ? 60 : 45;
+        maxTime = (currentGame === "blabla") ? 45 : 60;
         timeLeft = maxTime;
 
         document.getElementById("zone-solo").style.display = "flex";
@@ -1468,17 +1757,43 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function generateSoloCard() {
         var tagEl = document.getElementById("stage-tag");
-        if (currentGame === "mime") {
+        var stdView = document.getElementById("stage-standard-view");
+        var duoView = document.getElementById("stage-duo-view");
+
+        tagEl.classList.remove("pink", "gold");
+
+        if (currentGame === "duo") {
+            stdView.style.display = "none";
+            duoView.style.display = "flex";
+            tagEl.textContent = "MIME-DUO • À DEUX";
+            tagEl.classList.add("gold");
+
+            var scene = drawUnique(MIME_DUO_SCENES, usedDuoScenes);
+            if (participantType === "team") {
+                document.getElementById("duo-label-a").textContent = "Joueur A fait :";
+                document.getElementById("duo-label-b").textContent = "Joueur B fait :";
+            } else {
+                var pA = participants[currentTurnIndex].name;
+                var pB = participants[(currentTurnIndex + 1) % participants.length].name;
+                document.getElementById("duo-label-a").textContent = pA + " fait :";
+                document.getElementById("duo-label-b").textContent = pB + " fait :";
+            }
+            document.getElementById("duo-role-a").textContent = scene.a;
+            document.getElementById("duo-role-b").textContent = scene.b;
+        } else if (currentGame === "mime") {
+            stdView.style.display = "flex";
+            duoView.style.display = "none";
             tagEl.textContent = "MIME-BARJO";
-            tagEl.classList.remove("pink");
             document.getElementById("stage-main-text").textContent =
-                randomItem(MIME_CHARACTERS) + " " + randomItem(MIME_ACTIONS);
+                drawUnique(MIME_CHARACTERS, usedMimeChars) + " " + drawUnique(MIME_ACTIONS, usedMimeActions);
             document.getElementById("stage-sub-label").textContent = "Règle";
             document.getElementById("stage-sub-value").textContent = "Paroles interdites • Bruitages autorisés";
         } else {
+            stdView.style.display = "flex";
+            duoView.style.display = "none";
             tagEl.textContent = "BLABLA-ZIK";
             tagEl.classList.add("pink");
-            document.getElementById("stage-main-text").textContent = randomItem(BLABLA_SONGS);
+            document.getElementById("stage-main-text").textContent = drawUnique(BLABLA_SONGS, usedSongs);
             document.getElementById("stage-sub-label").textContent = "Son obligatoire (paroles interdites)";
             document.getElementById("stage-sub-value").textContent = randomItem(BLABLA_SOUNDS);
         }
@@ -1492,6 +1807,10 @@ document.addEventListener("DOMContentLoaded", function() {
         if (found) {
             turnScore++;
             participants[currentTurnIndex].score++;
+            if (currentGame === "duo" && participantType === "solo") {
+                var partnerIdx = (currentTurnIndex + 1) % participants.length;
+                participants[partnerIdx].score++;
+            }
             playActionSound("valid");
         } else {
             playActionSound("skip");
@@ -1518,7 +1837,7 @@ document.addEventListener("DOMContentLoaded", function() {
         battleRally = 0;
         maxTime = 15;
         timeLeft = maxTime;
-        currentBattleWord = randomItem(BATTLE_WORDS);
+        currentBattleWord = drawUnique(BATTLE_WORDS, usedWords);
 
         playJingle(participants[battlePlayerIndex].jingle);
         updateBattleDisplay();
@@ -1579,6 +1898,7 @@ document.addEventListener("DOMContentLoaded", function() {
         var nextBtn = document.getElementById("btn-next-step");
 
         if (isGameFinished) {
+            playMp3WithFallback("podium", null);
             heading.textContent = "Podium Final";
             subheading.textContent = "Fin de la partie (" + totalRounds + " tours)";
             nextBtn.textContent = "REJOUER UNE PARTIE";
@@ -1625,7 +1945,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (isGameFinished) {
             podiumPanel.style.display = "block";
-            var order = [sorted[1], sorted[0], sorted[2]]; // 2e à gauche, 1er au centre, 3e à droite
+            var order = [sorted[1], sorted[0], sorted[2]];
             var ranks = [2, 1, 3];
             podiumGrid.innerHTML = "";
 
@@ -1672,6 +1992,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     document.getElementById("tile-mime").addEventListener("click", function() { toggleGameTile("mime"); });
+    document.getElementById("tile-duo").addEventListener("click", function() { toggleGameTile("duo"); });
     document.getElementById("tile-blabla").addEventListener("click", function() { toggleGameTile("blabla"); });
     document.getElementById("tile-battle").addEventListener("click", function() { toggleGameTile("battle"); });
 
@@ -1685,7 +2006,7 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("btn-battle-new-word").addEventListener("click", function() {
         playActionSound("skip");
         battleRally = 0;
-        currentBattleWord = randomItem(BATTLE_WORDS);
+        currentBattleWord = drawUnique(BATTLE_WORDS, usedWords);
         timeLeft = maxTime;
         updateBattleDisplay();
     });
@@ -1718,7 +2039,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
     renderParticipants();
 
-    // Enregistrement du Service Worker PWA
     if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(function() {});
     }
