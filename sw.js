@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zikmi-v5';
+const CACHE_NAME = 'zikmi-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -33,6 +33,10 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== self.location.origin) {
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then((res) => {

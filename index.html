@@ -814,6 +814,363 @@
             width: 100%;
             margin-top: 6px;
         }
+
+        /* BLIND TEST — CONFIGURATION THÈMES & FILTRE FR */
+        .blind-config-box {
+            background: rgba(9, 12, 20, 0.58);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .blind-themes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .blind-themes-title {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bt-count-pill {
+            background: rgba(0, 229, 255, 0.14);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .btn-bt-all {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-main);
+            border-radius: 9px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-bt-all:active { transform: scale(0.95); }
+
+        .blind-themes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+        }
+
+        .theme-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            text-align: left;
+            transition: all 0.16s;
+        }
+
+        .theme-chip.span-full {
+            grid-column: 1 / -1;
+        }
+
+        .theme-chip.active {
+            background: rgba(0, 229, 255, 0.13);
+            border-color: var(--cyan);
+            color: #FFFFFF;
+        }
+
+        .theme-chip-check {
+            width: 16px;
+            height: 16px;
+            border-radius: 5px;
+            border: 1.5px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: transparent;
+        }
+
+        .theme-chip.active .theme-chip-check {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: #0B0E17;
+        }
+
+        .french-switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .french-switch-label strong {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .french-switch-label small {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 99px;
+            transition: 0.2s;
+        }
+
+        .toggle-slider::before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--coral);
+            border-color: var(--coral);
+            box-shadow: 0 0 12px var(--coral-glow);
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        /* BLIND TEST — ÉCRAN DE JEU */
+        .bt-banner {
+            background: linear-gradient(135deg, #00E5FF, #7C3AED);
+            color: #0B0E17;
+            padding: 11px 14px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.94rem;
+        }
+
+        .bt-visualizer {
+            width: 108px;
+            height: 108px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #1E293B, #0B0E17);
+            border: 3px solid rgba(255, 51, 102, 0.45);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.2s;
+        }
+
+        .bt-visualizer:active { transform: scale(0.95); }
+
+        .bt-visualizer.playing {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 6px rgba(255, 51, 102, 0.16), 0 10px 28px rgba(255, 51, 102, 0.3);
+        }
+
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 36px;
+        }
+
+        .eq-bars span {
+            width: 6px;
+            height: 10px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, #00E5FF, #FF3366);
+            transition: height 0.2s;
+        }
+
+        .bt-visualizer.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; }
+        .bt-visualizer.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.48s ease-in-out 0.12s infinite alternate; }
+        .bt-visualizer.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.56s ease-in-out 0.24s infinite alternate; }
+        .bt-visualizer.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.44s ease-in-out 0.08s infinite alternate; }
+        .bt-visualizer.playing .eq-bars span:nth-child(5) { animation: eqBounce 0.62s ease-in-out 0.18s infinite alternate; }
+
+        @keyframes eqBounce {
+            0% { height: 8px; }
+            100% { height: 34px; }
+        }
+
+        .bt-progress-track {
+            width: 100%;
+            height: 7px;
+            background: #E2E8F0;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .bt-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00E5FF, #FF3366);
+            border-radius: 99px;
+            transition: width 0.2s linear;
+        }
+
+        .bt-controls-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bt-ctrl-btn {
+            background: #0F172A;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bt-ctrl-btn.secondary {
+            background: #E2E8F0;
+            color: #0F172A;
+        }
+
+        .bt-ctrl-btn:active { transform: scale(0.95); }
+
+        .bt-status-text {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #475569;
+            min-height: 20px;
+        }
+
+        .bt-status-text.error {
+            color: #DC2626;
+        }
+
+        .bt-artwork {
+            width: 112px;
+            height: 112px;
+            border-radius: 18px;
+            object-fit: cover;
+            margin: 0 auto;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.28);
+            border: 2px solid #E2E8F0;
+        }
+
+        .bt-answer-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #0F172A;
+            line-height: 1.2;
+        }
+
+        .bt-answer-artist {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .bt-answer-theme {
+            display: inline-block;
+            background: #E2E8F0;
+            color: #0F172A;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .bt-award-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .bt-award-btn {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1.5px solid var(--emerald);
+            color: white;
+            padding: 13px 10px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            word-break: break-word;
+            transition: transform 0.12s;
+        }
+
+        .bt-award-btn:active { transform: scale(0.95); }
+
+        .bt-nobody-btn {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            color: #FBBF24;
+            padding: 12px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .bt-nobody-btn:active { transform: scale(0.97); }
     </style>
 </head>
 <body>
@@ -905,6 +1262,60 @@
                     <div class="tile-info">
                         <strong>Mot-Zik</strong>
                         <small>Battle de refrains : trouvez une chanson avec le même mot</small>
+                    </div>
+                </div>
+
+                <div class="game-tile checked" id="tile-blindtest">
+                    <div class="tile-check">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="tile-info">
+                        <strong>Blind Test</strong>
+                        <small>Tout le monde écoute l'extrait de 30s : +1 pt à qui trouve en premier !</small>
+                    </div>
+                </div>
+
+                <div class="blind-config-box" id="blindtest-config">
+                    <div class="blind-themes-header">
+                        <div class="blind-themes-title">
+                            <span>Thèmes Blind Test</span>
+                            <span class="bt-count-pill" id="bt-pool-count">201 extraits</span>
+                        </div>
+                        <button type="button" class="btn-bt-all" id="btn-bt-select-all">Tout cocher</button>
+                    </div>
+
+                    <div class="blind-themes-grid" id="bt-themes-grid">
+                        <button type="button" class="theme-chip active" data-theme="jeux_da">
+                            <span class="theme-chip-check">✓</span>
+                            <span>🎮 Jeux &amp; Dessins animés</span>
+                        </button>
+                        <button type="button" class="theme-chip active" data-theme="80_90">
+                            <span class="theme-chip-check">✓</span>
+                            <span>📼 Années 80 / 90</span>
+                        </button>
+                        <button type="button" class="theme-chip active" data-theme="2000">
+                            <span class="theme-chip-check">✓</span>
+                            <span>💿 Années 2000</span>
+                        </button>
+                        <button type="button" class="theme-chip active" data-theme="actuel">
+                            <span class="theme-chip-check">✓</span>
+                            <span>🔥 Actuel</span>
+                        </button>
+                        <button type="button" class="theme-chip active span-full" data-theme="series_tv">
+                            <span class="theme-chip-check">✓</span>
+                            <span>📺 Séries TV &amp; Émissions</span>
+                        </button>
+                    </div>
+
+                    <div class="french-switch-row">
+                        <div class="french-switch-label">
+                            <strong>🇫🇷 Chansons françaises uniquement</strong>
+                            <small>Ne garde que les titres francophones des thèmes cochés</small>
+                        </div>
+                        <label class="toggle-switch" title="Chansons françaises uniquement">
+                            <input type="checkbox" id="toggle-bt-french">
+                            <span class="toggle-slider"></span>
+                        </label>
                     </div>
                 </div>
             </div>
@@ -1032,6 +1443,83 @@
 
             <button type="button" class="btn-end-battle" id="btn-battle-finish">
                 Fin de la battle — Désigner le vainqueur (+2 pts)
+            </button>
+        </div>
+
+        <!-- ZONE BLIND TEST -->
+        <div id="zone-blindtest" style="display:none; flex-direction:column; gap:14px;">
+            <div class="bt-banner" id="bt-banner">
+                🎧 Tout le monde joue ! Qui trouve en premier ?
+            </div>
+
+            <div class="stage-card" id="bt-stage-card">
+                <div class="stage-header">
+                    <span class="stage-tag" id="bt-stage-tag">BLIND TEST</span>
+                    <span style="font-size:0.75rem; color:#94A3B8; font-weight:700;" id="bt-track-counter">Extrait 1 / 5</span>
+                </div>
+                <div class="stage-body">
+                    <!-- Phase 1 : Écoute mystère -->
+                    <div id="bt-mystery-view" style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="bt-visualizer" id="bt-visualizer" title="Lecture / Pause">
+                            <div class="eq-bars">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <div class="bt-progress-track">
+                            <div class="bt-progress-fill" id="bt-progress-fill"></div>
+                        </div>
+
+                        <div class="bt-status-text" id="bt-status-text">Chargement de l'extrait...</div>
+
+                        <div class="bt-controls-row">
+                            <button type="button" class="bt-ctrl-btn" id="btn-bt-playpause">
+                                ▶ Lancer l'extrait
+                            </button>
+                            <button type="button" class="bt-ctrl-btn secondary" id="btn-bt-replay">
+                                ↺ Réécouter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 : Réponse révélée -->
+                    <div id="bt-reveal-view" style="display:none; flex-direction:column; gap:10px; align-items:center;">
+                        <img class="bt-artwork" id="bt-artwork" src="" alt="Pochette" style="display:none;">
+                        <div class="bt-answer-title" id="bt-answer-title">Titre</div>
+                        <div class="bt-answer-artist" id="bt-answer-artist">Artiste</div>
+                        <div>
+                            <span class="bt-answer-theme" id="bt-answer-theme">Thème</span>
+                        </div>
+                        <div class="bt-controls-row" style="margin-top:4px;">
+                            <button type="button" class="bt-ctrl-btn secondary" id="btn-bt-reveal-playpause">
+                                ⏸ Pause
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions pendant l'écoute -->
+            <div class="action-row" id="bt-listen-actions">
+                <button type="button" class="btn-action btn-skip" id="btn-bt-skip">
+                    <span>PASSER</span>
+                </button>
+                <button type="button" class="btn-action btn-valid" id="btn-bt-reveal">
+                    <span>DÉVOILER LA RÉPONSE</span>
+                </button>
+            </div>
+
+            <!-- Attribution du point après révélation -->
+            <div class="glass-panel" id="bt-award-panel" style="display:none;">
+                <div class="section-label">Qui a trouvé la musique ? (+1 pt)</div>
+                <div class="bt-award-grid" id="bt-award-buttons"></div>
+                <button type="button" class="bt-nobody-btn" id="btn-bt-nobody">
+                    Personne n'a trouvé — Extrait suivant
+                </button>
+            </div>
+
+            <button type="button" class="btn-end-battle" id="btn-bt-finish">
+                Fin de la manche — Voir le classement
             </button>
         </div>
     </div>
@@ -1376,6 +1864,219 @@ document.addEventListener("DOMContentLoaded", function() {
         { id: "jingle2", label: "MP3 Perso 2" }
     ];
 
+    // --- THÈMES & CATALOGUE BLIND TEST (201 TITRES VÉRIFIÉS) ---
+    var BLIND_THEMES = {
+        jeux_da: { label: "Jeux & Dessins animés", emoji: "🎮" },
+        "80_90": { label: "Années 80 / 90", emoji: "📼" },
+        "2000": { label: "Années 2000", emoji: "💿" },
+        actuel: { label: "Actuel", emoji: "🔥" },
+        series_tv: { label: "Séries TV & Émissions", emoji: "📺" }
+    };
+
+    var BLIND_TEST_TRACKS = [
+        {"theme": "jeux_da", "fr": true, "title": "Capitaine Flam", "artist": "Richard Simon — Générique", "id": 66114627, "q": "Capitaine Flam Richard Simon"},
+        {"theme": "jeux_da", "fr": true, "title": "Ce rêve bleu", "artist": "Aladdin (VF)", "id": 668944982, "q": "Ce reve bleu Paolo Domingo Karine Costa"},
+        {"theme": "jeux_da", "fr": true, "title": "Code Lyoko — Un monde sans danger", "artist": "Subdigitals", "id": 939537752, "q": "Code Lyoko Un monde sans danger"},
+        {"theme": "jeux_da", "fr": true, "title": "Comme un homme", "artist": "Mulan (Patrick Fiori)", "id": 85268734, "q": "Comme un homme Patrick Fiori"},
+        {"theme": "jeux_da", "fr": true, "title": "Dragon Ball Z (VF)", "artist": "Ariane — Générique", "id": 97642090, "q": "Dragon Ball Z Ariane"},
+        {"theme": "jeux_da", "fr": true, "title": "Goldorak", "artist": "Noam — Générique", "id": 77387395, "q": "Goldorak Noam"},
+        {"theme": "jeux_da", "fr": true, "title": "Hakuna Matata", "artist": "Le Roi Lion (VF)", "id": 3697445232, "q": "Hakuna Matata Roi Lion Jean-Philippe Puymartin"},
+        {"theme": "jeux_da", "fr": true, "title": "Il en faut peu pour être heureux", "artist": "Le Livre de la Jungle (VF)", "id": 1383233192, "q": "Il en faut peu pour etre heureux Livre de la Jungle"},
+        {"theme": "jeux_da", "fr": true, "title": "Inspecteur Gadget", "artist": "Générique Dessin Animé", "id": 81670580, "q": "Inspecteur Gadget Generique"},
+        {"theme": "jeux_da", "fr": true, "title": "Je suis ton ami", "artist": "Toy Story (CharlÉlie Couture)", "id": 3697445112, "q": "Je suis ton ami Toy Story"},
+        {"theme": "jeux_da", "fr": true, "title": "Je voudrais déjà être roi", "artist": "Le Roi Lion (VF)", "id": 709964442, "q": "Je voudrais deja etre roi Le Roi Lion"},
+        {"theme": "jeux_da", "fr": true, "title": "L'Histoire de la Vie", "artist": "Le Roi Lion (Debbie Davis)", "id": 3117858, "q": "L histoire de la vie Debbie Davis"},
+        {"theme": "jeux_da", "fr": true, "title": "Le Bleu Lumière", "artist": "Vaiana (Cerise Calixte)", "id": 136864432, "q": "Le bleu lumiere Cerise Calixte"},
+        {"theme": "jeux_da", "fr": true, "title": "Les Aventures de Tintin", "artist": "Générique Dessin Animé", "id": 69778929, "q": "Les Aventures de Tintin Generique"},
+        {"theme": "jeux_da", "fr": true, "title": "Les Mondes Engloutis", "artist": "Vladimir Cosma — Générique", "id": 93111672, "q": "Les mondes engloutis Vladimir Cosma"},
+        {"theme": "jeux_da", "fr": true, "title": "Les Mystérieuses Cités d'Or", "artist": "Générique Dessin Animé", "id": 426623852, "q": "Les Mysterieuses Cites d Or Generique Jacques Cardona"},
+        {"theme": "jeux_da", "fr": true, "title": "Libérée, Délivrée", "artist": "La Reine des Neiges (Anaïs Delva)", "id": 72427143, "q": "Liberee delivree Anais Delva"},
+        {"theme": "jeux_da", "fr": true, "title": "Lucky Luke", "artist": "Jacques Cardona — Générique Dessin Animé", "id": 81670564, "q": "Bang Bang Lucky Luke Jacques Cardona"},
+        {"theme": "jeux_da", "fr": true, "title": "Ne parlons pas de Bruno", "artist": "Encanto (VF)", "id": 1550795112, "q": "Ne parlons pas de Bruno Encanto"},
+        {"theme": "jeux_da", "fr": true, "title": "Nicky Larson", "artist": "Jean-Paul Césari — Générique", "id": 97792162, "q": "Nicky Larson Jean-Paul Cesari"},
+        {"theme": "jeux_da", "fr": true, "title": "Olive et Tom", "artist": "Générique Dessin Animé", "id": 16978466, "q": "Olive et Tom Generique"},
+        {"theme": "jeux_da", "fr": true, "title": "Pokémon — Attrapez-les tous !", "artist": "Générique Dessin Animé (VF)", "id": 3261232781, "q": "Pokemon Generique Francais"},
+        {"theme": "jeux_da", "fr": true, "title": "Sous l'océan", "artist": "La Petite Sirène (Henri Salvador)", "id": 84363855, "q": "Sous l ocean Henri Salvador"},
+        {"theme": "jeux_da", "fr": true, "title": "Tom Sawyer", "artist": "Elfie — Générique Dessin Animé", "id": 2725527131, "q": "Tom Sawyer c est l Amerique Elfie"},
+        {"theme": "jeux_da", "fr": true, "title": "Totally Spies!", "artist": "Moonbaby — Here We Go (Générique)", "id": 2683029722, "q": "Here We Go Moonbaby"},
+        {"theme": "jeux_da", "fr": false, "title": "Demon Slayer", "artist": "Gurenge — LiSA", "id": 1093334492, "q": "Gurenge LiSA"},
+        {"theme": "jeux_da", "fr": false, "title": "Dragon Ball Z (VO)", "artist": "Cha-La Head-Cha-La — Hironobu Kageyama", "id": 4293125362, "q": "Cha-La Head-Cha-La Hironobu Kageyama"},
+        {"theme": "jeux_da", "fr": false, "title": "GTA San Andreas", "artist": "Main Theme (Jeu Vidéo)", "id": 368141121, "q": "GTA San Andreas Theme"},
+        {"theme": "jeux_da", "fr": false, "title": "Halo", "artist": "Main Theme — Martin O'Donnell", "id": 2239340967, "q": "Halo Theme Mjolnir Mix Martin O Donnell"},
+        {"theme": "jeux_da", "fr": false, "title": "L'Attaque des Titans", "artist": "Guren no Yumiya — Linked Horizon", "id": 472698952, "q": "Guren no Yumiya Linked Horizon"},
+        {"theme": "jeux_da", "fr": false, "title": "Let It Go", "artist": "Frozen — Idina Menzel", "id": 72371930, "q": "Let It Go Idina Menzel"},
+        {"theme": "jeux_da", "fr": false, "title": "Minecraft", "artist": "Sweden — C418", "id": 3765726752, "q": "Sweden C418"},
+        {"theme": "jeux_da", "fr": false, "title": "Mortal Kombat", "artist": "Techno Syndrome — The Immortals", "id": 441426162, "q": "Techno Syndrome The Immortals Mortal Kombat"},
+        {"theme": "jeux_da", "fr": false, "title": "Naruto Shippuden", "artist": "Blue Bird — Ikimonogakari", "id": 121134202, "q": "Blue Bird Ikimonogakari"},
+        {"theme": "jeux_da", "fr": false, "title": "One Piece", "artist": "We Are! — Hiroshi Kitadani", "id": 3033808841, "q": "We Are Hiroshi Kitadani"},
+        {"theme": "jeux_da", "fr": false, "title": "Pokémon (VO)", "artist": "Gotta Catch 'Em All — Jason Paige", "id": 2381559005, "q": "Pokemon Theme Jason Paige"},
+        {"theme": "jeux_da", "fr": false, "title": "Skyrim", "artist": "Dragonborn — Jeremy Soule", "id": 3627500332, "q": "Dragonborn Jeremy Soule"},
+        {"theme": "jeux_da", "fr": false, "title": "Sonic the Hedgehog", "artist": "Green Hill Zone", "id": 73963940, "q": "Green Hill Zone Sonic"},
+        {"theme": "jeux_da", "fr": false, "title": "Super Mario Bros.", "artist": "Thème Principal (Jeu Vidéo)", "id": 639180512, "q": "Super Mario Bros Theme Koji Kondo"},
+        {"theme": "jeux_da", "fr": false, "title": "Tetris", "artist": "Thème Principal (Jeu Vidéo)", "id": 1902479167, "q": "Tetris Theme Korobeiniki"},
+        {"theme": "jeux_da", "fr": false, "title": "The Last of Us", "artist": "Main Theme — Gustavo Santaolalla", "id": 67770820, "q": "The Last of Us Gustavo Santaolalla"},
+        {"theme": "jeux_da", "fr": false, "title": "The Legend of Zelda", "artist": "Thème Principal (Jeu Vidéo)", "id": 3276773381, "q": "The Legend of Zelda Main Theme"},
+        {"theme": "jeux_da", "fr": false, "title": "Undertale", "artist": "Megalovania — Toby Fox", "id": 413935242, "q": "Megalovania Toby Fox"},
+        {"theme": "80_90", "fr": true, "title": "Allumer le feu", "artist": "Johnny Hallyday", "id": 921379, "q": "Allumer le feu Johnny Hallyday"},
+        {"theme": "80_90", "fr": true, "title": "Désenchantée", "artist": "Mylène Farmer", "id": 2425807, "q": "Desenchantee Mylene Farmer"},
+        {"theme": "80_90", "fr": true, "title": "Femme Libérée", "artist": "Cookie Dingler", "id": 3423597961, "q": "Femme Liberee Cookie Dingler"},
+        {"theme": "80_90", "fr": true, "title": "J't'emmène au vent", "artist": "Louise Attaque", "id": 134956488, "q": "J t emmene au vent Louise Attaque"},
+        {"theme": "80_90", "fr": true, "title": "Je danse le Mia", "artist": "IAM", "id": 91045659, "q": "Je danse le Mia IAM"},
+        {"theme": "80_90", "fr": true, "title": "Je te donne", "artist": "Jean-Jacques Goldman", "id": 730166752, "q": "Je te donne Jean-Jacques Goldman"},
+        {"theme": "80_90", "fr": true, "title": "L'Aventurier", "artist": "Indochine", "id": 1132150, "q": "L Aventurier Indochine"},
+        {"theme": "80_90", "fr": true, "title": "La Tribu de Dana", "artist": "Manau", "id": 2150228, "q": "La Tribu de Dana Manau"},
+        {"theme": "80_90", "fr": true, "title": "Les Démons de Minuit", "artist": "Images", "id": 4108057, "q": "Les Demons de Minuit Images"},
+        {"theme": "80_90", "fr": true, "title": "Les Sunlights des Tropiques", "artist": "Gilbert Montagné", "id": 1142341, "q": "Les Sunlights des Tropiques Gilbert Montagne"},
+        {"theme": "80_90", "fr": true, "title": "Marcia Baïla", "artist": "Les Rita Mitsouko", "id": 355774881, "q": "Marcia Baila Les Rita Mitsouko"},
+        {"theme": "80_90", "fr": true, "title": "Mistral Gagnant", "artist": "Renaud", "id": 5151905, "q": "Mistral Gagnant Renaud"},
+        {"theme": "80_90", "fr": true, "title": "Nuit de Folie", "artist": "Début de Soirée", "id": 14515358, "q": "Nuit de Folie Debut de Soiree"},
+        {"theme": "80_90", "fr": true, "title": "Partenaire Particulier", "artist": "Partenaire Particulier", "id": 2838140, "q": "Partenaire Particulier"},
+        {"theme": "80_90", "fr": true, "title": "Partir un jour", "artist": "2Be3", "id": 3099806, "q": "Partir un jour 2Be3"},
+        {"theme": "80_90", "fr": true, "title": "Pour que tu m'aimes encore", "artist": "Céline Dion", "id": 13163980, "q": "Pour que tu m aimes encore Celine Dion"},
+        {"theme": "80_90", "fr": true, "title": "Quand la musique est bonne", "artist": "Jean-Jacques Goldman", "id": 7120489, "q": "Quand la musique est bonne Jean-Jacques Goldman"},
+        {"theme": "80_90", "fr": true, "title": "Tomber la chemise", "artist": "Zebda", "id": 2277531, "q": "Tomber la chemise Zebda"},
+        {"theme": "80_90", "fr": true, "title": "Tu m'oublieras", "artist": "Larusso", "id": 3528163, "q": "Tu m oublieras Larusso"},
+        {"theme": "80_90", "fr": true, "title": "Voyage, Voyage", "artist": "Desireless", "id": 4298172, "q": "Voyage Voyage Desireless"},
+        {"theme": "80_90", "fr": false, "title": "...Baby One More Time", "artist": "Britney Spears", "id": 540175, "q": "Baby One More Time Britney Spears"},
+        {"theme": "80_90", "fr": false, "title": "Africa", "artist": "Toto", "id": 1079668, "q": "Africa Toto"},
+        {"theme": "80_90", "fr": false, "title": "Barbie Girl", "artist": "Aqua", "id": 1115044, "q": "Barbie Girl Aqua"},
+        {"theme": "80_90", "fr": false, "title": "Billie Jean", "artist": "Michael Jackson", "id": 4603408, "q": "Billie Jean Michael Jackson"},
+        {"theme": "80_90", "fr": false, "title": "Blue (Da Ba Dee)", "artist": "Eiffel 65", "id": 89629797, "q": "Blue Da Ba Dee Eiffel 65"},
+        {"theme": "80_90", "fr": false, "title": "Eye of the Tiger", "artist": "Survivor", "id": 576431, "q": "Eye of the Tiger Survivor"},
+        {"theme": "80_90", "fr": false, "title": "Freed from Desire", "artist": "Gala", "id": 6907156, "q": "Freed from Desire Gala"},
+        {"theme": "80_90", "fr": false, "title": "Gangsta's Paradise", "artist": "Coolio", "id": 1584416372, "q": "Gangsta s Paradise Coolio"},
+        {"theme": "80_90", "fr": false, "title": "Girls Just Want to Have Fun", "artist": "Cyndi Lauper", "id": 72194071, "q": "Girls Just Want to Have Fun Cyndi Lauper"},
+        {"theme": "80_90", "fr": false, "title": "I Wanna Dance with Somebody", "artist": "Whitney Houston", "id": 75981528, "q": "I Wanna Dance with Somebody Whitney Houston"},
+        {"theme": "80_90", "fr": false, "title": "I Want It That Way", "artist": "Backstreet Boys", "id": 13141170, "q": "I Want It That Way Backstreet Boys"},
+        {"theme": "80_90", "fr": false, "title": "Like a Prayer", "artist": "Madonna", "id": 664507, "q": "Like a Prayer Madonna"},
+        {"theme": "80_90", "fr": false, "title": "Never Gonna Give You Up", "artist": "Rick Astley", "id": 3786363472, "q": "Never Gonna Give You Up Rick Astley"},
+        {"theme": "80_90", "fr": false, "title": "Smells Like Teen Spirit", "artist": "Nirvana", "id": 13693497, "q": "Smells Like Teen Spirit Nirvana"},
+        {"theme": "80_90", "fr": false, "title": "Sweet Dreams (Are Made of This)", "artist": "Eurythmics", "id": 561836, "q": "Sweet Dreams Eurythmics"},
+        {"theme": "80_90", "fr": false, "title": "Take On Me", "artist": "a-ha", "id": 664107, "q": "Take On Me a-ha"},
+        {"theme": "80_90", "fr": false, "title": "Thriller", "artist": "Michael Jackson", "id": 555639, "q": "Thriller Michael Jackson"},
+        {"theme": "80_90", "fr": false, "title": "Wannabe", "artist": "Spice Girls", "id": 3133738, "q": "Wannabe Spice Girls"},
+        {"theme": "80_90", "fr": false, "title": "What Is Love", "artist": "Haddaway", "id": 3786149242, "q": "What Is Love Haddaway"},
+        {"theme": "80_90", "fr": false, "title": "Wonderwall", "artist": "Oasis", "id": 985745702, "q": "Wonderwall Oasis"},
+        {"theme": "2000", "fr": true, "title": "1er Gaou", "artist": "Magic System", "id": 431338152, "q": "1er Gaou Magic System"},
+        {"theme": "2000", "fr": true, "title": "Alors on danse", "artist": "Stromae", "id": 6297555, "q": "Alors on danse Stromae"},
+        {"theme": "2000", "fr": true, "title": "Butterfly", "artist": "Superbus", "id": 435845132, "q": "Butterfly Superbus"},
+        {"theme": "2000", "fr": true, "title": "C'est chelou", "artist": "Zaho", "id": 2243981367, "q": "C est chelou Zaho"},
+        {"theme": "2000", "fr": true, "title": "Confessions Nocturnes", "artist": "Diam's & Vitaa", "id": 14597839, "q": "Confessions Nocturnes Diam s Vitaa"},
+        {"theme": "2000", "fr": true, "title": "Double Je", "artist": "Christophe Willem", "id": 551700, "q": "Double Je Christophe Willem"},
+        {"theme": "2000", "fr": true, "title": "Elle me contrôle", "artist": "M. Pokora", "id": 3140433441, "q": "Elle me controle M Pokora"},
+        {"theme": "2000", "fr": true, "title": "En apesanteur", "artist": "Calogero", "id": 132629150, "q": "En apesanteur Calogero"},
+        {"theme": "2000", "fr": true, "title": "Femme Like U", "artist": "K.Maro", "id": 2165492407, "q": "Femme Like U K Maro"},
+        {"theme": "2000", "fr": true, "title": "Fous ta cagoule", "artist": "Fatal Bazooka", "id": 3498720101, "q": "Fous ta cagoule Fatal Bazooka"},
+        {"theme": "2000", "fr": true, "title": "Hey Oh", "artist": "Tragédie", "id": 797462542, "q": "Hey Oh Tragedie"},
+        {"theme": "2000", "fr": true, "title": "J'ai demandé à la lune", "artist": "Indochine", "id": 870090, "q": "J ai demande a la lune Indochine"},
+        {"theme": "2000", "fr": true, "title": "La Boulette", "artist": "Diam's", "id": 3437034, "q": "La Boulette Diam s"},
+        {"theme": "2000", "fr": true, "title": "Le Chemin", "artist": "Kyo & Sita", "id": 614689, "q": "Le Chemin Kyo"},
+        {"theme": "2000", "fr": true, "title": "Moi... Lolita", "artist": "Alizée", "id": 506372122, "q": "Moi Lolita Alizee"},
+        {"theme": "2000", "fr": true, "title": "On s'attache", "artist": "Christophe Maé", "id": 790933, "q": "On s attache Christophe Mae"},
+        {"theme": "2000", "fr": true, "title": "Sous le vent", "artist": "Garou & Céline Dion", "id": 871455, "q": "Sous le vent Celine Dion Garou"},
+        {"theme": "2000", "fr": true, "title": "Sur un air latino", "artist": "Lorie", "id": 2522298381, "q": "Sur un air latino Lorie"},
+        {"theme": "2000", "fr": true, "title": "Toi + Moi", "artist": "Grégoire", "id": 14338038, "q": "Toi Moi Gregoire"},
+        {"theme": "2000", "fr": true, "title": "Ça m'énerve", "artist": "Helmut Fritz", "id": 2862281, "q": "Ca m enerve Helmut Fritz"},
+        {"theme": "2000", "fr": false, "title": "Bring Me to Life", "artist": "Evanescence", "id": 80274512, "q": "Bring Me to Life Evanescence"},
+        {"theme": "2000", "fr": false, "title": "Crazy in Love", "artist": "Beyoncé", "id": 609244, "q": "Crazy in Love Beyonce"},
+        {"theme": "2000", "fr": false, "title": "Dragostea Din Tei", "artist": "O-Zone", "id": 1411240392, "q": "Dragostea Din Tei O-Zone"},
+        {"theme": "2000", "fr": false, "title": "Hey Ya!", "artist": "OutKast", "id": 628266, "q": "Hey Ya OutKast"},
+        {"theme": "2000", "fr": false, "title": "Hips Don't Lie", "artist": "Shakira", "id": 3389132901, "q": "Hips Don t Lie Shakira"},
+        {"theme": "2000", "fr": false, "title": "I Gotta Feeling", "artist": "Black Eyed Peas", "id": 7706035, "q": "I Gotta Feeling Black Eyed Peas"},
+        {"theme": "2000", "fr": false, "title": "I Kissed a Girl", "artist": "Katy Perry", "id": 3169173, "q": "I Kissed a Girl Katy Perry"},
+        {"theme": "2000", "fr": false, "title": "In da Club", "artist": "50 Cent", "id": 145429536, "q": "In da Club 50 Cent"},
+        {"theme": "2000", "fr": false, "title": "In the End", "artist": "Linkin Park", "id": 676183, "q": "In the End Linkin Park"},
+        {"theme": "2000", "fr": false, "title": "Lose Yourself", "artist": "Eminem", "id": 1109731, "q": "Lose Yourself Eminem"},
+        {"theme": "2000", "fr": false, "title": "Mr. Brightside", "artist": "The Killers", "id": 71955234, "q": "Mr Brightside The Killers"},
+        {"theme": "2000", "fr": false, "title": "One More Time", "artist": "Daft Punk", "id": 3135553, "q": "One More Time Daft Punk"},
+        {"theme": "2000", "fr": false, "title": "Poker Face", "artist": "Lady Gaga", "id": 734508762, "q": "Poker Face Lady Gaga"},
+        {"theme": "2000", "fr": false, "title": "Rehab", "artist": "Amy Winehouse", "id": 2176852, "q": "Rehab Amy Winehouse"},
+        {"theme": "2000", "fr": false, "title": "Seven Nation Army", "artist": "The White Stripes", "id": 1153182282, "q": "Seven Nation Army White Stripes"},
+        {"theme": "2000", "fr": false, "title": "SexyBack", "artist": "Justin Timberlake", "id": 15489383, "q": "SexyBack Justin Timberlake"},
+        {"theme": "2000", "fr": false, "title": "Toxic", "artist": "Britney Spears", "id": 15391618, "q": "Toxic Britney Spears"},
+        {"theme": "2000", "fr": false, "title": "Umbrella", "artist": "Rihanna", "id": 925106, "q": "Umbrella Rihanna"},
+        {"theme": "2000", "fr": false, "title": "Viva La Vida", "artist": "Coldplay", "id": 3157972, "q": "Viva La Vida Coldplay"},
+        {"theme": "2000", "fr": false, "title": "Yeah!", "artist": "Usher", "id": 13783449, "q": "Yeah Usher Lil Jon"},
+        {"theme": "actuel", "fr": true, "title": "Balance ton quoi", "artist": "Angèle", "id": 546875572, "q": "Balance ton quoi Angele"},
+        {"theme": "actuel", "fr": true, "title": "Bande Organisée", "artist": "13 Organisé (Jul, SCH...)", "id": 1049999812, "q": "Bande Organisee 13 Organise"},
+        {"theme": "actuel", "fr": true, "title": "Basique", "artist": "Orelsan", "id": 414838122, "q": "Basique Orelsan"},
+        {"theme": "actuel", "fr": true, "title": "Bolide Allemand", "artist": "SDM", "id": 2081099277, "q": "Bolide Allemand SDM"},
+        {"theme": "actuel", "fr": true, "title": "Ceux qu'on était", "artist": "Pierre Garnier", "id": 2642921822, "q": "Ceux qu on etait Pierre Garnier"},
+        {"theme": "actuel", "fr": true, "title": "Dernière Danse", "artist": "Indila", "id": 74427067, "q": "Derniere Danse Indila"},
+        {"theme": "actuel", "fr": true, "title": "Djadja", "artist": "Aya Nakamura", "id": 576851222, "q": "Djadja Aya Nakamura"},
+        {"theme": "actuel", "fr": true, "title": "Dommage", "artist": "Bigflo & Oli", "id": 422283402, "q": "Dommage Bigflo Oli"},
+        {"theme": "actuel", "fr": true, "title": "Je m'en vais", "artist": "Vianney", "id": 612486382, "q": "Je m en vais Vianney"},
+        {"theme": "actuel", "fr": true, "title": "Jefe", "artist": "Ninho", "id": 1572268722, "q": "Jefe Ninho"},
+        {"theme": "actuel", "fr": true, "title": "La Grenade", "artist": "Clara Luciani", "id": 615570352, "q": "La Grenade Clara Luciani"},
+        {"theme": "actuel", "fr": true, "title": "Le Dernier Jour du Disco", "artist": "Juliette Armanet", "id": 1490343272, "q": "Le dernier jour du disco Juliette Armanet"},
+        {"theme": "actuel", "fr": true, "title": "Mon Amour", "artist": "Slimane", "id": 2530801451, "q": "Mon Amour Slimane"},
+        {"theme": "actuel", "fr": true, "title": "Papaoutai", "artist": "Stromae", "id": 67234288, "q": "Papaoutai Stromae"},
+        {"theme": "actuel", "fr": true, "title": "Popcorn Salé", "artist": "Santa", "id": 1682630947, "q": "Popcorn Sale Santa"},
+        {"theme": "actuel", "fr": true, "title": "Reine", "artist": "Dadju", "id": 429974992, "q": "Reine Dadju"},
+        {"theme": "actuel", "fr": true, "title": "Sapés comme jamais", "artist": "Gims", "id": 106095102, "q": "Sapes comme jamais Gims"},
+        {"theme": "actuel", "fr": true, "title": "Spider", "artist": "Gims & Dystinct", "id": 2781673612, "q": "Spider Gims Dystinct"},
+        {"theme": "actuel", "fr": true, "title": "Suavemente", "artist": "Soolking", "id": 1662709912, "q": "Suavemente Soolking"},
+        {"theme": "actuel", "fr": true, "title": "Tout oublier", "artist": "Angèle & Roméo Elvis", "id": 4115967691, "q": "Tout oublier Angele Romeo Elvis"},
+        {"theme": "actuel", "fr": false, "title": "APT.", "artist": "ROSÉ & Bruno Mars", "id": 3077277261, "q": "APT ROSE Bruno Mars"},
+        {"theme": "actuel", "fr": false, "title": "Anti-Hero", "artist": "Taylor Swift", "id": 1976903157, "q": "Anti-Hero Taylor Swift"},
+        {"theme": "actuel", "fr": false, "title": "As It Was", "artist": "Harry Styles", "id": 1703487577, "q": "As It Was Harry Styles"},
+        {"theme": "actuel", "fr": false, "title": "Beautiful Things", "artist": "Benson Boone", "id": 2704682202, "q": "Beautiful Things Benson Boone"},
+        {"theme": "actuel", "fr": false, "title": "Believer", "artist": "Imagine Dragons", "id": 528330441, "q": "Believer Imagine Dragons"},
+        {"theme": "actuel", "fr": false, "title": "Blinding Lights", "artist": "The Weeknd", "id": 908604612, "q": "Blinding Lights The Weeknd"},
+        {"theme": "actuel", "fr": false, "title": "Chandelier", "artist": "Sia", "id": 99625792, "q": "Chandelier Sia"},
+        {"theme": "actuel", "fr": false, "title": "Dance Monkey", "artist": "Tones and I", "id": 739870792, "q": "Dance Monkey Tones and I"},
+        {"theme": "actuel", "fr": false, "title": "Despacito", "artist": "Luis Fonsi & Daddy Yankee", "id": 623698142, "q": "Despacito Luis Fonsi"},
+        {"theme": "actuel", "fr": false, "title": "Die With A Smile", "artist": "Lady Gaga & Bruno Mars", "id": 2947516331, "q": "Die With A Smile Lady Gaga Bruno Mars"},
+        {"theme": "actuel", "fr": false, "title": "Espresso", "artist": "Sabrina Carpenter", "id": 2743578151, "q": "Espresso Sabrina Carpenter"},
+        {"theme": "actuel", "fr": false, "title": "Flowers", "artist": "Miley Cyrus", "id": 2105158337, "q": "Flowers Miley Cyrus"},
+        {"theme": "actuel", "fr": false, "title": "Heat Waves", "artist": "Glass Animals", "id": 1040154662, "q": "Heat Waves Glass Animals"},
+        {"theme": "actuel", "fr": false, "title": "Levitating", "artist": "Dua Lipa", "id": 1124841682, "q": "Levitating Dua Lipa"},
+        {"theme": "actuel", "fr": false, "title": "Lose Control", "artist": "Teddy Swims", "id": 2319265555, "q": "Lose Control Teddy Swims"},
+        {"theme": "actuel", "fr": false, "title": "Shape of You", "artist": "Ed Sheeran", "id": 139470659, "q": "Shape of You Ed Sheeran"},
+        {"theme": "actuel", "fr": false, "title": "Sunflower", "artist": "Post Malone & Swae Lee", "id": 602456552, "q": "Sunflower Post Malone Swae Lee"},
+        {"theme": "actuel", "fr": false, "title": "Uptown Funk", "artist": "Mark Ronson & Bruno Mars", "id": 92734438, "q": "Uptown Funk Mark Ronson Bruno Mars"},
+        {"theme": "actuel", "fr": false, "title": "bad guy", "artist": "Billie Eilish", "id": 655095912, "q": "bad guy Billie Eilish"},
+        {"theme": "actuel", "fr": false, "title": "good 4 u", "artist": "Olivia Rodrigo", "id": 1378342622, "q": "good 4 u Olivia Rodrigo"},
+        {"theme": "series_tv", "fr": true, "title": "Arsène Lupin", "artist": "Jacques Dutronc — Gentleman cambrioleur", "id": 540442, "q": "Gentleman cambrioleur Jacques Dutronc"},
+        {"theme": "series_tv", "fr": true, "title": "C'est pas sorcier", "artist": "Générique Émission TV", "id": 1568013932, "q": "C est pas sorcier Generique"},
+        {"theme": "series_tv", "fr": true, "title": "Club Dorothée", "artist": "Dorothée — Allô allô monsieur l'ordinateur", "id": 519976032, "q": "Allo allo monsieur l ordinateur Dorothee"},
+        {"theme": "series_tv", "fr": true, "title": "Demain nous appartient", "artist": "Lou — Générique Série TV", "id": 931362222, "q": "Demain Lou Demain nous appartient"},
+        {"theme": "series_tv", "fr": true, "title": "Dix pour cent", "artist": "Générique Série TV", "id": 1481440822, "q": "Dix pour cent Call My Agent"},
+        {"theme": "series_tv", "fr": true, "title": "Fais pas ci, fais pas ça", "artist": "Renan Luce — Les Voisines", "id": 2961341, "q": "Les voisines Renan Luce"},
+        {"theme": "series_tv", "fr": true, "title": "Fort Boyard", "artist": "Paul Koulak — Générique Émission", "id": 3442297811, "q": "Fort Boyard Paul Koulak"},
+        {"theme": "series_tv", "fr": true, "title": "Intervilles", "artist": "Shanana — Générique Émission", "id": 108774540, "q": "Intervilles Shanana"},
+        {"theme": "series_tv", "fr": true, "title": "Kaamelott", "artist": "Alexandre Astier — Générique Série", "id": 1148265602, "q": "Kaamelott Alexandre Astier"},
+        {"theme": "series_tv", "fr": true, "title": "L'Amour est dans le pré", "artist": "James Blunt — You're Beautiful (Générique)", "id": 2659940, "q": "You re Beautiful James Blunt"},
+        {"theme": "series_tv", "fr": true, "title": "Les Nuls — Le JTN", "artist": "Philippe Chany & Les Nuls — Générique", "id": 272460, "q": "JTN Les Nuls Philippe Chany"},
+        {"theme": "series_tv", "fr": true, "title": "Premiers Baisers", "artist": "Emmanuelle — Générique Série", "id": 16601870, "q": "Premier baiser Emmanuelle"},
+        {"theme": "series_tv", "fr": true, "title": "Questions pour un champion", "artist": "Générique Émission TV", "id": 115417024, "q": "Questions pour un champion Generique"},
+        {"theme": "series_tv", "fr": true, "title": "Qui veut gagner des millions ?", "artist": "Keith Strachan — Générique Émission", "id": 1133049102, "q": "Who Wants to Be a Millionaire Theme Keith Strachan"},
+        {"theme": "series_tv", "fr": true, "title": "Star Academy", "artist": "La Musique — Star Academy", "id": 2186054, "q": "La Musique Star Academy"},
+        {"theme": "series_tv", "fr": true, "title": "Thalassa", "artist": "Générique Émission TV", "id": 10569035, "q": "Thalassa Generique"},
+        {"theme": "series_tv", "fr": true, "title": "Un gars, une fille", "artist": "Générique Série TV", "id": 3287194631, "q": "Un gars une fille Generique"},
+        {"theme": "series_tv", "fr": false, "title": "Alerte à Malibu (Baywatch)", "artist": "I'm Always Here — Jimi Jamison", "id": 11344488, "q": "I m Always Here Jimi Jamison"},
+        {"theme": "series_tv", "fr": false, "title": "Amicalement Vôtre", "artist": "Générique Série Culte", "id": 10568995, "q": "The Persuaders Theme John Barry"},
+        {"theme": "series_tv", "fr": false, "title": "Breaking Bad", "artist": "Main Title Theme — Dave Porter", "id": 69838319, "q": "Breaking Bad Main Title Theme Dave Porter"},
+        {"theme": "series_tv", "fr": false, "title": "Buffy contre les vampires", "artist": "Main Theme — Série TV", "id": 509476412, "q": "Buffy the Vampire Slayer Theme"},
+        {"theme": "series_tv", "fr": false, "title": "Charmed", "artist": "How Soon Is Now? — Générique Série", "id": 60932455, "q": "Charmed How Soon Is Now"},
+        {"theme": "series_tv", "fr": false, "title": "Friends", "artist": "I'll Be There for You — The Rembrandts", "id": 769477, "q": "I ll Be There for You The Rembrandts"},
+        {"theme": "series_tv", "fr": false, "title": "Game of Thrones", "artist": "Main Title — Ramin Djawadi", "id": 647842182, "q": "Game of Thrones Main Title Ramin Djawadi"},
+        {"theme": "series_tv", "fr": false, "title": "K2000 (Knight Rider)", "artist": "Main Theme — Stu Phillips", "id": 1053752862, "q": "Knight Rider Theme Stu Phillips"},
+        {"theme": "series_tv", "fr": false, "title": "L'Agence tous risques", "artist": "The A-Team Theme", "id": 17955553, "q": "The A-Team Theme Mike Post"},
+        {"theme": "series_tv", "fr": false, "title": "La Casa de Papel", "artist": "My Life Is Going On — Cecilia Krull", "id": 3260668671, "q": "My Life Is Going On Cecilia Krull"},
+        {"theme": "series_tv", "fr": false, "title": "Les Simpson", "artist": "Main Title Theme — Danny Elfman", "id": 2786250902, "q": "The Simpsons Main Title Theme Danny Elfman"},
+        {"theme": "series_tv", "fr": false, "title": "Malcolm", "artist": "Boss of Me — They Might Be Giants", "id": 1650732992, "q": "Boss of Me They Might Be Giants"},
+        {"theme": "series_tv", "fr": false, "title": "Mission: Impossible", "artist": "Main Theme — Lalo Schifrin", "id": 876476, "q": "Mission Impossible Theme Lalo Schifrin"},
+        {"theme": "series_tv", "fr": false, "title": "Narcos", "artist": "Tuyo — Rodrigo Amarante", "id": 573659482, "q": "Tuyo Rodrigo Amarante"},
+        {"theme": "series_tv", "fr": false, "title": "Peaky Blinders", "artist": "Red Right Hand — Nick Cave", "id": 3782900242, "q": "Red Right Hand Nick Cave"},
+        {"theme": "series_tv", "fr": false, "title": "Prison Break", "artist": "Main Titles — Ramin Djawadi", "id": 118207582, "q": "Prison Break Main Titles Ramin Djawadi"},
+        {"theme": "series_tv", "fr": false, "title": "Squid Game", "artist": "Way Back Then — Jung Jaeil", "id": 1744505937, "q": "Way Back Then Jung Jaeil"},
+        {"theme": "series_tv", "fr": false, "title": "Stranger Things", "artist": "Main Theme — Kyle Dixon & Michael Stein", "id": 130871168, "q": "Stranger Things Main Theme Kyle Dixon"},
+        {"theme": "series_tv", "fr": false, "title": "The Big Bang Theory", "artist": "History of Everything — Barenaked Ladies", "id": 13805986, "q": "Big Bang Theory Theme Barenaked Ladies"},
+        {"theme": "series_tv", "fr": false, "title": "The Office", "artist": "Main Theme — The Scrantones", "id": 11967189, "q": "The Office Theme Scrantones"},
+        {"theme": "series_tv", "fr": false, "title": "X-Files", "artist": "Main Title — Mark Snow", "id": 3910006, "q": "Materia Primoris X-Files Mark Snow"}
+    ];
+
     // --- ÉTAT DU JEU & ANTI-RÉPÉTITION ---
     var participantType = "team";
     var participants = [
@@ -1383,7 +2084,9 @@ document.addEventListener("DOMContentLoaded", function() {
         { name: "La Team Apéro", score: 0, jingle: "duck" }
     ];
 
-    var selectedGames = { mime: true, duo: true, blabla: true, battle: true };
+    var selectedGames = { mime: true, duo: true, blabla: true, battle: true, blindtest: true };
+    var blindThemes = { jeux_da: true, "80_90": true, "2000": true, actuel: true, series_tv: true };
+    var blindFrenchOnly = false;
     var totalRounds = 5;
     var roundNumber = 0;
     var currentGame = "mime";
@@ -1399,11 +2102,23 @@ document.addEventListener("DOMContentLoaded", function() {
     var battleRally = 0;
     var currentBattleWord = "";
 
+    var btTracksPerRound = 5;
+    var btTrackIndex = 0;
+    var btCurrentTrack = null;
+    var btRevealed = false;
+    var btLoadToken = 0;
+    var btAudioReady = false;
+    var btIsLoading = false;
+    var btAudioUnlocked = false;
+    var blindAudio = new Audio();
+    blindAudio.preload = "auto";
+
     var usedMimeChars = [];
     var usedMimeActions = [];
     var usedDuoScenes = [];
     var usedSongs = [];
     var usedWords = [];
+    var usedBlindTrackIds = [];
 
     function drawUnique(arr, usedArr) {
         if (usedArr.length >= arr.length) {
@@ -1637,11 +2352,70 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function toggleGameTile(key) {
         selectedGames[key] = !selectedGames[key];
-        if (!selectedGames.mime && !selectedGames.duo && !selectedGames.blabla && !selectedGames.battle) {
+        var anySelected = Object.keys(selectedGames).some(function(k) { return selectedGames[k]; });
+        if (!anySelected) {
             selectedGames[key] = true;
             return;
         }
         document.getElementById("tile-" + key).classList.toggle("checked", selectedGames[key]);
+        updateBlindConfigUI();
+    }
+
+    function getFilteredBlindTracks() {
+        return BLIND_TEST_TRACKS.filter(function(t) {
+            if (!blindThemes[t.theme]) return false;
+            if (blindFrenchOnly && !t.fr) return false;
+            return true;
+        });
+    }
+
+    function updateBlindConfigUI() {
+        var box = document.getElementById("blindtest-config");
+        if (box) {
+            box.style.display = selectedGames.blindtest ? "flex" : "none";
+        }
+        var chips = document.querySelectorAll("#bt-themes-grid .theme-chip");
+        var activeCount = 0;
+        var totalThemes = Object.keys(blindThemes).length;
+        chips.forEach(function(chip) {
+            var key = chip.getAttribute("data-theme");
+            var isActive = !!blindThemes[key];
+            chip.classList.toggle("active", isActive);
+            if (isActive) activeCount++;
+        });
+        var frToggle = document.getElementById("toggle-bt-french");
+        if (frToggle) frToggle.checked = blindFrenchOnly;
+
+        var filteredCount = getFilteredBlindTracks().length;
+        var countEl = document.getElementById("bt-pool-count");
+        if (countEl) {
+            countEl.textContent = filteredCount + " extrait" + (filteredCount > 1 ? "s" : "") + (blindFrenchOnly ? " 🇫🇷" : "");
+        }
+        var allBtn = document.getElementById("btn-bt-select-all");
+        if (allBtn) {
+            allBtn.textContent = (activeCount === totalThemes) ? "Garder 1 seul" : "Tout cocher";
+        }
+    }
+
+    function toggleBlindTheme(key) {
+        blindThemes[key] = !blindThemes[key];
+        var anyTheme = Object.keys(blindThemes).some(function(k) { return blindThemes[k]; });
+        if (!anyTheme) {
+            blindThemes[key] = true;
+            return;
+        }
+        updateBlindConfigUI();
+    }
+
+    function handleBlindSelectAll() {
+        var keys = ["jeux_da", "80_90", "2000", "actuel", "series_tv"];
+        var allChecked = keys.every(function(k) { return blindThemes[k]; });
+        if (allChecked) {
+            keys.forEach(function(k, idx) { blindThemes[k] = (idx === 0); });
+        } else {
+            keys.forEach(function(k) { blindThemes[k] = true; });
+        }
+        updateBlindConfigUI();
     }
 
     function showScreen(id) {
@@ -1652,12 +2426,15 @@ document.addEventListener("DOMContentLoaded", function() {
     // --- LOGIQUE DES TOURS ---
     function startParty() {
         getAudioCtx();
+        unlockBlindAudio();
+        stopBlindAudio();
         participants.forEach(function(p) { p.score = 0; });
         usedMimeChars = [];
         usedMimeActions = [];
         usedDuoScenes = [];
         usedSongs = [];
         usedWords = [];
+        usedBlindTrackIds = [];
 
         totalRounds = parseInt(document.getElementById("select-rounds").value, 10);
         roundNumber = 0;
@@ -1667,6 +2444,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function startNextRound() {
+        stopBlindAudio();
         roundNumber++;
         currentTurnIndex = 0;
 
@@ -1681,6 +2459,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (currentGame === "battle") {
             launchBattleRound();
+        } else if (currentGame === "blindtest") {
+            launchBlindTestRound();
         } else {
             prepareSasScreen();
         }
@@ -1732,6 +2512,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         document.getElementById("zone-solo").style.display = "flex";
         document.getElementById("zone-battle").style.display = "none";
+        document.getElementById("zone-blindtest").style.display = "none";
 
         document.getElementById("hud-active-name").textContent = participants[currentTurnIndex].name;
         document.getElementById("stage-round-badge").textContent = "Tour " + roundNumber;
@@ -1832,6 +2613,7 @@ document.addEventListener("DOMContentLoaded", function() {
     function launchBattleRound() {
         document.getElementById("zone-solo").style.display = "none";
         document.getElementById("zone-battle").style.display = "flex";
+        document.getElementById("zone-blindtest").style.display = "none";
 
         battlePlayerIndex = 0;
         battleRally = 0;
@@ -1871,6 +2653,394 @@ document.addEventListener("DOMContentLoaded", function() {
         updatePlayHUD();
     }
 
+    // --- BLIND TEST (DEEZER JSONP + SECOURS ITUNES) ---
+    var btCurrentCover = "";
+
+    function unlockBlindAudio() {
+        if (btAudioUnlocked || btIsLoading || btAudioReady) return;
+        btAudioUnlocked = true;
+        try {
+            blindAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+            var p = blindAudio.play();
+            if (p && typeof p.then === "function") {
+                p.then(function() {
+                    if (!btIsLoading && !btAudioReady) {
+                        blindAudio.pause();
+                        blindAudio.currentTime = 0;
+                    }
+                }).catch(function() {
+                    btAudioUnlocked = false;
+                });
+            }
+        } catch (e) {
+            btAudioUnlocked = false;
+        }
+    }
+
+    function stopBlindAudio() {
+        btLoadToken++;
+        btIsLoading = false;
+        btAudioReady = false;
+        try {
+            blindAudio.pause();
+            blindAudio.removeAttribute("src");
+            blindAudio.load();
+        } catch (e) {}
+        var viz = document.getElementById("bt-visualizer");
+        if (viz) viz.classList.remove("playing");
+    }
+
+    function fetchDeezerPreview(trackId, onSuccess, onError) {
+        var cbName = "_dzCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        var script = document.createElement("script");
+        var settled = false;
+
+        function cleanup() {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        var timeout = setTimeout(function() {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            onError();
+        }, 5500);
+
+        window[cbName] = function(data) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            cleanup();
+            if (data && data.preview) {
+                var cover = (data.album && (data.album.cover_medium || data.album.cover)) || "";
+                onSuccess({ url: data.preview, cover: cover });
+            } else {
+                onError();
+            }
+        };
+
+        script.onerror = function() {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            cleanup();
+            onError();
+        };
+
+        script.src = "https://api.deezer.com/track/" + encodeURIComponent(trackId) + "?output=jsonp&callback=" + cbName;
+        document.body.appendChild(script);
+    }
+
+    function fetchItunesPreview(query, onSuccess, onError) {
+        if (!window.fetch) {
+            onError();
+            return;
+        }
+        var url = "https://itunes.apple.com/search?term=" + encodeURIComponent(query) + "&country=FR&entity=song&limit=6";
+        fetch(url)
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                var results = (data && data.results) || [];
+                var picked = null;
+                for (var i = 0; i < results.length; i++) {
+                    var r = results[i];
+                    if (!r.previewUrl) continue;
+                    var low = ((r.trackName || "") + " " + (r.artistName || "")).toLowerCase();
+                    if (low.indexOf("karaoke") !== -1 || low.indexOf("ringtone") !== -1) continue;
+                    picked = r;
+                    break;
+                }
+                if (!picked) {
+                    for (var j = 0; j < results.length; j++) {
+                        if (results[j].previewUrl) { picked = results[j]; break; }
+                    }
+                }
+                if (picked) {
+                    var cover = picked.artworkUrl100 ? picked.artworkUrl100.replace("100x100", "300x300") : "";
+                    onSuccess({ url: picked.previewUrl, cover: cover });
+                } else {
+                    onError();
+                }
+            })
+            .catch(function() {
+                onError();
+            });
+    }
+
+    function resolveTrackAudio(track, onSuccess, onError) {
+        if (track.id) {
+            fetchDeezerPreview(track.id, onSuccess, function() {
+                fetchItunesPreview(track.q || (track.title + " " + track.artist), onSuccess, onError);
+            });
+        } else {
+            fetchItunesPreview(track.q || (track.title + " " + track.artist), onSuccess, onError);
+        }
+    }
+
+    function drawUniqueBlindTrack() {
+        var pool = getFilteredBlindTracks();
+        if (pool.length === 0) pool = BLIND_TEST_TRACKS;
+        var available = pool.filter(function(t) { return usedBlindTrackIds.indexOf(t.id) === -1; });
+        if (available.length === 0) {
+            // Reset only tracks belonging to the current filtered pool
+            pool.forEach(function(t) {
+                var pos = usedBlindTrackIds.indexOf(t.id);
+                if (pos !== -1) usedBlindTrackIds.splice(pos, 1);
+            });
+            available = pool;
+        }
+        var picked = randomItem(available);
+        usedBlindTrackIds.push(picked.id);
+        return picked;
+    }
+
+    function setBlindStatus(text, isError) {
+        var el = document.getElementById("bt-status-text");
+        el.textContent = text;
+        el.classList.toggle("error", !!isError);
+    }
+
+    function updateBlindPlayButtons() {
+        var playBtn = document.getElementById("btn-bt-playpause");
+        var revPlayBtn = document.getElementById("btn-bt-reveal-playpause");
+        var viz = document.getElementById("bt-visualizer");
+
+        if (btIsLoading) {
+            playBtn.textContent = "⏳ Chargement...";
+            revPlayBtn.textContent = "⏳ Chargement...";
+            viz.classList.remove("playing");
+        } else if (!btAudioReady) {
+            playBtn.textContent = "↻ Réessayer";
+            revPlayBtn.textContent = "↻ Réessayer";
+            viz.classList.remove("playing");
+        } else if (!blindAudio.paused && !blindAudio.ended) {
+            playBtn.textContent = "⏸ Pause";
+            revPlayBtn.textContent = "⏸ Pause";
+            viz.classList.add("playing");
+        } else if (blindAudio.ended) {
+            playBtn.textContent = "▶ Réécouter";
+            revPlayBtn.textContent = "▶ Réécouter";
+            viz.classList.remove("playing");
+        } else if (blindAudio.currentTime > 0) {
+            playBtn.textContent = "▶ Reprendre";
+            revPlayBtn.textContent = "▶ Reprendre";
+            viz.classList.remove("playing");
+        } else {
+            playBtn.textContent = "▶ Lancer l'extrait";
+            revPlayBtn.textContent = "▶ Lancer l'extrait";
+            viz.classList.remove("playing");
+        }
+    }
+
+    function launchBlindTestRound() {
+        clearInterval(timerInterval);
+        document.getElementById("zone-solo").style.display = "none";
+        document.getElementById("zone-battle").style.display = "none";
+        document.getElementById("zone-blindtest").style.display = "flex";
+
+        btTrackIndex = 0;
+        document.getElementById("hud-active-name").textContent = "Blind Test";
+        showScreen("screen-play");
+        loadNextBlindTrack();
+    }
+
+    function loadNextBlindTrack(reuseCurrent) {
+        stopBlindAudio();
+
+        var track = (reuseCurrent && btCurrentTrack) ? btCurrentTrack : drawUniqueBlindTrack();
+        btCurrentTrack = track;
+        btCurrentCover = "";
+        btRevealed = false;
+        btIsLoading = true;
+        btAudioReady = false;
+        var myToken = ++btLoadToken;
+
+        maxTime = 30;
+        timeLeft = 30;
+        updatePlayHUD();
+
+        var themeMeta = BLIND_THEMES[track.theme] || { label: "Blind Test", emoji: "🎵" };
+        document.getElementById("bt-stage-tag").textContent =
+            "BLIND TEST • " + themeMeta.emoji + " " + themeMeta.label.toUpperCase() + (blindFrenchOnly ? " 🇫🇷" : "");
+        document.getElementById("bt-track-counter").textContent =
+            "Extrait " + (btTrackIndex + 1) + " / " + btTracksPerRound;
+
+        document.getElementById("bt-mystery-view").style.display = "flex";
+        document.getElementById("bt-reveal-view").style.display = "none";
+        document.getElementById("bt-listen-actions").style.display = "grid";
+        document.getElementById("bt-award-panel").style.display = "none";
+        document.getElementById("bt-progress-fill").style.width = "0%";
+
+        setBlindStatus("Chargement de l'extrait audio...", false);
+        updateBlindPlayButtons();
+
+        var card = document.getElementById("bt-stage-card");
+        card.style.transform = "scale(0.96)";
+        setTimeout(function() { card.style.transform = "scale(1)"; }, 120);
+
+        resolveTrackAudio(track, function(res) {
+            if (myToken !== btLoadToken) return;
+            btCurrentCover = res.cover || "";
+            btIsLoading = false;
+            btAudioReady = true;
+
+            blindAudio.src = res.url;
+            blindAudio.muted = isMuted;
+            blindAudio.currentTime = 0;
+
+            var playPromise = blindAudio.play();
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise.then(function() {
+                    if (myToken !== btLoadToken) return;
+                    setBlindStatus("Écoutez bien l'extrait...", false);
+                    updateBlindPlayButtons();
+                }).catch(function() {
+                    if (myToken !== btLoadToken) return;
+                    setBlindStatus("Appuie sur ▶ pour lancer la musique !", false);
+                    updateBlindPlayButtons();
+                });
+            } else {
+                setBlindStatus("Écoutez bien l'extrait...", false);
+                updateBlindPlayButtons();
+            }
+        }, function() {
+            if (myToken !== btLoadToken) return;
+            btIsLoading = false;
+            btAudioReady = false;
+            setBlindStatus("Impossible de charger l'extrait (vérifie ta connexion).", true);
+            updateBlindPlayButtons();
+        });
+    }
+
+    function toggleBlindPlayPause() {
+        if (btIsLoading) return;
+        if (!btAudioReady) {
+            loadNextBlindTrack(true);
+            return;
+        }
+        blindAudio.muted = isMuted;
+        if (blindAudio.paused || blindAudio.ended) {
+            if (blindAudio.ended || (blindAudio.duration && blindAudio.currentTime >= blindAudio.duration - 0.3)) {
+                blindAudio.currentTime = 0;
+            }
+            blindAudio.play().catch(function() {});
+        } else {
+            blindAudio.pause();
+        }
+    }
+
+    function replayBlindTrack() {
+        if (!btAudioReady) {
+            if (!btIsLoading) loadNextBlindTrack(true);
+            return;
+        }
+        blindAudio.muted = isMuted;
+        blindAudio.currentTime = 0;
+        blindAudio.play().catch(function() {});
+    }
+
+    function revealBlindAnswer() {
+        if (!btCurrentTrack) return;
+        btRevealed = true;
+
+        var themeMeta = BLIND_THEMES[btCurrentTrack.theme] || { label: "Blind Test", emoji: "🎵" };
+        document.getElementById("bt-answer-title").textContent = btCurrentTrack.title;
+        document.getElementById("bt-answer-artist").textContent = btCurrentTrack.artist;
+        document.getElementById("bt-answer-theme").textContent =
+            themeMeta.emoji + " " + themeMeta.label + (btCurrentTrack.fr ? " • 🇫🇷 Français" : "");
+
+        var art = document.getElementById("bt-artwork");
+        if (btCurrentCover) {
+            art.src = btCurrentCover;
+            art.style.display = "block";
+        } else {
+            art.style.display = "none";
+        }
+
+        document.getElementById("bt-mystery-view").style.display = "none";
+        document.getElementById("bt-reveal-view").style.display = "flex";
+        document.getElementById("bt-listen-actions").style.display = "none";
+        document.getElementById("bt-award-panel").style.display = "flex";
+
+        var awardWrap = document.getElementById("bt-award-buttons");
+        awardWrap.innerHTML = "";
+        participants.forEach(function(p, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "bt-award-btn";
+            btn.textContent = p.name + " (+1 pt)";
+            btn.addEventListener("click", function() {
+                awardBlindPoint(idx);
+            });
+            awardWrap.appendChild(btn);
+        });
+
+        var isLast = (btTrackIndex >= btTracksPerRound - 1);
+        document.getElementById("btn-bt-nobody").textContent = isLast
+            ? "Personne n'a trouvé — Voir le classement"
+            : "Personne n'a trouvé — Extrait suivant";
+
+        updateBlindPlayButtons();
+    }
+
+    function awardBlindPoint(participantIdx) {
+        if (participantIdx >= 0 && participants[participantIdx]) {
+            participants[participantIdx].score++;
+            playActionSound("valid");
+        } else {
+            playActionSound("skip");
+        }
+        stopBlindAudio();
+        btTrackIndex++;
+        if (btTrackIndex < btTracksPerRound) {
+            loadNextBlindTrack(false);
+        } else {
+            checkEndOfRound(false);
+        }
+    }
+
+    blindAudio.addEventListener("timeupdate", function() {
+        if (currentGame !== "blindtest" || !btAudioReady) return;
+        var dur = (blindAudio.duration && isFinite(blindAudio.duration)) ? blindAudio.duration : 30;
+        var cur = blindAudio.currentTime || 0;
+        var pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+        document.getElementById("bt-progress-fill").style.width = pct.toFixed(1) + "%";
+        maxTime = Math.ceil(dur) || 30;
+        timeLeft = Math.max(0, Math.ceil(dur - cur));
+        updatePlayHUD();
+    });
+
+    blindAudio.addEventListener("play", function() {
+        if (currentGame !== "blindtest") return;
+        setBlindStatus("Écoutez bien l'extrait...", false);
+        updateBlindPlayButtons();
+    });
+
+    blindAudio.addEventListener("pause", function() {
+        if (currentGame !== "blindtest" || blindAudio.ended) return;
+        if (btAudioReady) {
+            setBlindStatus("En pause — Appuie sur ▶ pour reprendre", false);
+        }
+        updateBlindPlayButtons();
+    });
+
+    blindAudio.addEventListener("ended", function() {
+        if (currentGame !== "blindtest") return;
+        document.getElementById("bt-progress-fill").style.width = "100%";
+        timeLeft = 0;
+        updatePlayHUD();
+        setBlindStatus("Extrait terminé — Réécouter ou dévoiler la réponse !", false);
+        updateBlindPlayButtons();
+    });
+
+    blindAudio.addEventListener("error", function() {
+        if (currentGame !== "blindtest" || !btAudioReady) return;
+        btAudioReady = false;
+        setBlindStatus("Erreur de lecture audio. Clique sur Réessayer ou Passer.", true);
+        updateBlindPlayButtons();
+    });
+
     // --- HUD & ANNEAU SVG ---
     function updatePlayHUD() {
         document.getElementById("hud-timer-text").textContent = timeLeft;
@@ -1883,6 +3053,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (currentGame === "battle") {
             document.getElementById("hud-points").textContent = battleRally + " éch.";
+        } else if (currentGame === "blindtest") {
+            document.getElementById("hud-points").textContent = (btTrackIndex + 1) + " / " + btTracksPerRound;
         } else {
             document.getElementById("hud-points").textContent = "+" + turnScore + " pt" + (turnScore > 1 ? "s" : "");
         }
@@ -1891,6 +3063,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // --- FIN DE TOUR & PODIUM ---
     function checkEndOfRound(askBattleWinner) {
         clearInterval(timerInterval);
+        stopBlindAudio();
         isGameFinished = (totalRounds > 0 && roundNumber >= totalRounds);
 
         var heading = document.getElementById("scores-heading");
@@ -1976,6 +3149,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // --- ÉCOUTEURS D'ÉVÉNEMENTS ---
     document.getElementById("btn-mute").addEventListener("click", function() {
         isMuted = !isMuted;
+        blindAudio.muted = isMuted;
         document.getElementById("icon-sound-on").style.display = isMuted ? "none" : "block";
         document.getElementById("icon-sound-off").style.display = isMuted ? "block" : "none";
     });
@@ -1995,6 +3169,37 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("tile-duo").addEventListener("click", function() { toggleGameTile("duo"); });
     document.getElementById("tile-blabla").addEventListener("click", function() { toggleGameTile("blabla"); });
     document.getElementById("tile-battle").addEventListener("click", function() { toggleGameTile("battle"); });
+    document.getElementById("tile-blindtest").addEventListener("click", function() { toggleGameTile("blindtest"); });
+
+    document.querySelectorAll("#bt-themes-grid .theme-chip").forEach(function(chip) {
+        chip.addEventListener("click", function() {
+            toggleBlindTheme(this.getAttribute("data-theme"));
+        });
+    });
+    document.getElementById("btn-bt-select-all").addEventListener("click", handleBlindSelectAll);
+    document.getElementById("toggle-bt-french").addEventListener("change", function() {
+        blindFrenchOnly = this.checked;
+        updateBlindConfigUI();
+    });
+
+    document.getElementById("bt-visualizer").addEventListener("click", toggleBlindPlayPause);
+    document.getElementById("btn-bt-playpause").addEventListener("click", toggleBlindPlayPause);
+    document.getElementById("btn-bt-reveal-playpause").addEventListener("click", toggleBlindPlayPause);
+    document.getElementById("btn-bt-replay").addEventListener("click", replayBlindTrack);
+    document.getElementById("btn-bt-reveal").addEventListener("click", revealBlindAnswer);
+    document.getElementById("btn-bt-nobody").addEventListener("click", function() { awardBlindPoint(-1); });
+    document.getElementById("btn-bt-skip").addEventListener("click", function() {
+        playActionSound("skip");
+        if (!btAudioReady) {
+            loadNextBlindTrack(false);
+        } else {
+            awardBlindPoint(-1);
+        }
+    });
+    document.getElementById("btn-bt-finish").addEventListener("click", function() {
+        stopBlindAudio();
+        checkEndOfRound(false);
+    });
 
     document.getElementById("btn-start-game").addEventListener("click", startParty);
     document.getElementById("btn-reveal-card").addEventListener("click", revealAndStartTurn);
@@ -2034,10 +3239,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     document.getElementById("btn-return-home").addEventListener("click", function() {
         clearInterval(timerInterval);
+        stopBlindAudio();
         showScreen("screen-setup");
     });
 
     renderParticipants();
+    updateBlindConfigUI();
 
     if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(function() {});
